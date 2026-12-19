@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어벤져스: 둠스데이 · 스포일러 ZERO 도감</title>
+<style>
+:root{--doom:#10b981;--e616:#3b82f6;--e828:#f59e0b;--xmen:#a855f7;--faction:#e5e7eb;--red:#e62429;--bg:#07070c;--panel:#12121b;--panel2:#181826;--line:#272739;--tx:#ececf4;--mu:#9a9ab3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.6;min-height:100vh;
+ background-image:radial-gradient(ellipse at 50% -10%,#10b98122,transparent 55%),radial-gradient(ellipse at 100% 30%,#a855f711,transparent 50%),radial-gradient(ellipse at 0 60%,#3b82f611,transparent 50%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle,#ffffff07 1px,transparent 1.4px) 0 0/16px 16px;pointer-events:none;z-index:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;outline:none}
+input:focus{border-color:var(--doom)}
+header{position:sticky;top:0;z-index:50;background:#09090ff0;backdrop-filter:blur(8px);border-bottom:3px solid var(--red)}
+.hwrap{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{background:var(--red);font-weight:900;letter-spacing:1.5px;padding:4px 12px;transform:skew(-8deg);box-shadow:3px 3px 0 #000;font-size:15px;white-space:nowrap}
+.logo span{display:inline-block;transform:skew(8deg)}
+.zero{font-size:11px;font-weight:800;color:#000;background:var(--doom);padding:3px 9px;border-radius:99px;letter-spacing:.5px}
+.sw{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mu)}
+.sw button{width:38px;height:20px;border-radius:99px;background:#333;position:relative;transition:.2s}
+.sw button:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw button.on{background:var(--doom)}.sw button.on:after{left:20px}
+nav{max-width:1200px;margin:0 auto;display:flex;gap:4px;padding:0 12px 8px;overflow-x:auto}
+nav button{padding:8px 14px;border-radius:8px;font-size:14px;font-weight:700;white-space:nowrap;color:var(--mu);border-bottom:3px solid transparent;transition:.2s}
+nav button:hover{color:#fff;background:#ffffff0d}
+nav button.act{color:#fff;background:#ffffff12;border-bottom-color:var(--c,var(--red))}
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:22px 16px 80px}
+.tab{display:none;animation:fade .4s}.tab.act{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+h2.sec{font-size:26px;font-weight:900;letter-spacing:.5px;margin-bottom:4px}
+h2.sec:before{content:"";display:inline-block;width:6px;height:24px;background:var(--red);margin-right:10px;transform:skew(-10deg);vertical-align:-3px}
+.sub{color:var(--mu);margin-bottom:18px;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#ffffff12;color:var(--mu);margin:2px 3px 2px 0}
+.pill{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-size:13px;font-weight:700;transition:.2s}
+.pill:hover{border-color:var(--c,#fff)}
+.pill.act{background:var(--c,var(--red));color:#000;border-color:var(--c,var(--red))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+/* spoiler blur */
+body.guard .sp:not(.open){filter:blur(6px);cursor:pointer;user-select:none;position:relative}
+body.guard .sp:not(.open):hover{filter:blur(4px)}
+.sptag{display:none;font-size:10px;font-weight:800;background:var(--red);padding:1px 6px;border-radius:4px;margin-right:4px;vertical-align:1px}
+.sp .sptag{display:inline-block}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:18px;border:1px solid #10b98155;padding:46px 26px;text-align:center;background:linear-gradient(160deg,#04140e,#0a0a12 60%);margin-bottom:20px}
+.hero:before{content:"DOOM";position:absolute;font-size:260px;font-weight:900;color:#10b98110;left:50%;top:50%;transform:translate(-50%,-50%);letter-spacing:10px;pointer-events:none}
+.hero .kick{color:var(--doom);letter-spacing:6px;font-weight:800;font-size:13px}
+.hero h1{font-size:clamp(34px,7vw,72px);font-weight:900;line-height:1.1;margin:10px 0;text-shadow:0 0 30px #10b98166,3px 3px 0 #000;position:relative}
+.hero h1 em{font-style:normal;color:var(--doom)}
+.hero p{max-width:640px;margin:0 auto;color:#c6c6d8;position:relative}
+.cta{display:inline-block;margin-top:20px;background:var(--red);padding:11px 24px;font-weight:800;transform:skew(-8deg);box-shadow:4px 4px 0 #000;position:relative}
+.cta span{display:inline-block;transform:skew(8deg)}
+.cta:hover{background:#ff3b40}
+.promise{border-left:4px solid var(--doom);background:#10b9810f}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.fact{background:var(--panel2);border-radius:10px;padding:12px}.fact b{display:block;font-size:11px;color:var(--doom);letter-spacing:1px}
+.ucard{cursor:pointer;border-top:4px solid var(--c);transition:.25s;position:relative;overflow:hidden}
+.ucard:hover{transform:translateY(-5px);box-shadow:0 10px 30px -10px var(--c)}
+.ucard .em{font-size:38px}.ucard h3{margin:4px 0 0;color:var(--c)}.ucard small{color:var(--mu)}
+/* world */
+.udetail{border:1px solid var(--c);box-shadow:0 0 40px -18px var(--c);margin-bottom:22px}
+.udetail h3{font-size:28px;color:var(--c)}
+.udetail ul{margin:8px 0 0 18px}.udetail li{margin-bottom:4px}
+.cflip{perspective:900px;height:230px;cursor:pointer}
+.cflip>div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.cflip.flip>div{transform:rotateY(180deg)}
+.cflip .f,.cflip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--panel);overflow:auto}
+.cflip .f{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px}
+.cflip .f .ic{font-size:44px}.cflip .f b{font-size:18px}.cflip .f small{color:var(--mu)}
+.cflip .b{transform:rotateY(180deg);background:linear-gradient(160deg,#0f1f19,var(--panel));font-size:13px}
+.cflip .b p{margin-bottom:6px}.cflip .b .an{color:var(--e828)}
+.tl{position:relative;margin-left:14px;border-left:3px solid var(--line);padding-left:22px}
+.tli{position:relative;margin-bottom:14px;cursor:pointer}
+.tli:before{content:"";position:absolute;left:-32px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);transition:.2s}
+.tli:hover:before{transform:scale(1.4)}
+.tli .era{font-size:12px;font-weight:800;color:var(--c)}
+.tli .box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:10px 14px;transition:.2s}
+.tli .box .tx{display:none;margin-top:6px;font-size:14px;color:#cfcfe0}
+.tli.open .tx{display:block}
+.tli.dim{opacity:.25}
+/* graph */
+.gwrap{display:grid;grid-template-columns:1fr 310px;gap:14px}
+@media(max-width:900px){.gwrap{grid-template-columns:1fr}}
+#gsvg{width:100%;height:auto;background:radial-gradient(circle at 50% 50%,#12121b,#09090f);border:1px solid var(--line);border-radius:14px;touch-action:none;display:block}
+.node{cursor:grab}.node text{pointer-events:none;font-size:11px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px}
+.node.fade,.edge.fade{opacity:.1}
+.edge{transition:opacity .2s}
+.legend span{display:inline-flex;align-items:center;gap:5px;font-size:12px;margin-right:10px;cursor:pointer;padding:3px 8px;border-radius:99px;border:1px solid var(--line)}
+.legend span.off{opacity:.35}.legend i{width:16px;height:4px;border-radius:2px;display:inline-block}
+.rel{background:var(--panel2);border-radius:10px;padding:9px 11px;margin-bottom:8px;cursor:pointer;border-left:4px solid var(--c);font-size:13px}
+.rel:hover{background:#222235}
+/* chars */
+.ccard{cursor:pointer;border:1px solid var(--line);border-radius:14px;background:linear-gradient(170deg,var(--panel2),var(--panel));overflow:hidden;position:relative;transition:.25s;border-top:4px solid var(--c)}
+.ccard:hover{transform:translateY(-6px);box-shadow:0 14px 34px -14px var(--c)}
+.ccard .top{padding:16px 14px 6px;text-align:center}
+.ccard .em{font-size:46px;filter:drop-shadow(0 0 12px var(--c))}
+.ccard h3{font-size:17px;margin-top:2px}.ccard .al{font-size:12px;color:var(--mu)}
+.rar{position:absolute;top:8px;left:8px;font-size:11px;font-weight:900;padding:1px 8px;border-radius:4px;color:#000;background:var(--c)}
+.rar.S{background:linear-gradient(90deg,#fbbf24,#f97316)}
+.cmpb{position:absolute;top:8px;right:8px;font-size:11px;background:#ffffff14;border-radius:6px;padding:2px 7px}
+.cmpb.on{background:var(--red)}
+.mini{padding:4px 14px 14px;display:grid;gap:3px}
+.mb{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--mu)}.mb span{width:30px}
+.mb i{flex:1;height:5px;background:#1d1d2c;border-radius:3px;overflow:hidden}.mb i b{display:block;height:100%;background:var(--c);border-radius:3px}
+#modal{position:fixed;inset:0;background:#000c;z-index:100;display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}
+#modal.on{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--c);box-shadow:0 0 60px -15px var(--c);border-radius:18px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:22px;position:relative;animation:pop .3s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.x{position:absolute;right:14px;top:10px;font-size:22px;color:var(--mu)}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.mcols{grid-template-columns:1fr}}
+.cmpbar{position:sticky;bottom:10px;z-index:30;display:none;margin-top:14px;background:#000e;border:1px solid var(--red);border-radius:12px;padding:10px 14px;gap:10px;align-items:center}
+.cmpbar.on{display:flex}
+.btn{background:var(--red);padding:8px 16px;border-radius:8px;font-weight:800;font-size:13px}
+.btn.alt{background:#2a2a3d}
+/* checklist */
+.lvl{margin-bottom:22px}
+.lvl h3{margin-bottom:8px}
+.ci{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:.2s}
+.ci:hover{border-color:#fff4}
+.ci.done{background:#0f1f19;border-color:#10b98166}
+.ci.done .tt{text-decoration:line-through;color:var(--mu)}
+.cb{width:24px;height:24px;border-radius:7px;border:2px solid #555;flex:none;display:grid;place-items:center;font-weight:900;color:#000;margin-top:2px}
+.done .cb{background:var(--doom);border-color:var(--doom)}
+.prog{height:12px;background:#1d1d2c;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--e828),var(--doom));width:0;transition:.6s}
+/* quiz/gloss */
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin-top:8px;font-weight:600;transition:.2s}
+.opt:hover{border-color:var(--e616)}
+.opt.ok{border-color:var(--doom);background:#10b98122}.opt.no{border-color:var(--red);background:#e6242922}
+.gl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gl b{color:var(--doom)}
+.conf{position:fixed;top:-30px;font-size:24px;z-index:200;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+footer{position:relative;z-index:1;text-align:center;color:var(--mu);font-size:12px;padding:20px 16px 40px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body class="guard">
+<header>
+ <div class="hwrap">
+  <div class="logo"><span>AVENGERS: DOOMSDAY</span></div>
+  <span class="zero">🛡️ 스포일러 ZERO 도감</span>
+  <div class="sw">이전작 스포 블러 <button id="guardBtn" class="on" title="켜면 이전 작품의 반전 내용을 가려요. 클릭하면 보여요"></button></div>
+ </div>
+ <nav id="nav"></nav>
+</header>
+<main>
+ <section class="tab" id="t-home"></section>
+ <section class="tab" id="t-world"></section>
+ <section class="tab" id="t-rel"></section>
+ <section class="tab" id="t-chars"></section>
+ <section class="tab" id="t-check"></section>
+ <section class="tab" id="t-quiz"></section>
+</main>
+<footer>
+ 이 도감은 팬이 만든 비공식 자료이며, 영화 본편의 내용은 전혀 담고 있지 않아요(공식 사전 공개 정보 · 이전 작품 · 원작 코믹스 기준).<br>
+ 캐릭터 능력치는 재미를 위한 비공식 수치예요. MARVEL 및 관련 명칭의 권리는 각 권리자에게 있어요.
+</footer>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<script>
+window.DATA_LORE = {
+  movie: {
+    title: "어벤져스: 둠스데이",
+    en: "Avengers: Doomsday",
+    director: "안소니 루소 & 조 루소 (루소 형제)",
+    doomActor: "로버트 다우니 주니어",
+    release: "북미 개봉 2026년 12월 18일",
+    logline: "마블 히어로들이 한자리에 모이는 어벤져스 시리즈의 새 영화로, 닥터 둠이라는 거대한 이름이 전면에 나서요.",
+    facts: [
+      { k: "감독", v: "안소니 루소 · 조 루소 (《어벤져스: 인피니티 워》《엔드게임》 연출)" },
+      { k: "닥터 둠 역", v: "로버트 다우니 주니어 (2024년 공식 발표)" },
+      { k: "시리즈", v: "MCU 멀티버스 사가의 마무리 단계 작품" },
+      { k: "북미 개봉", v: "2026년 12월 18일" },
+      { k: "장르", v: "슈퍼히어로 · SF 액션" },
+      { k: "공식 발표 출연진", v: "크리스 헴스워스, 앤서니 매키, 세바스찬 스탠, 폴 러드, 플로렌스 퓨, 심 리우 등 여러 MCU 배우와 엑스맨 영화 시리즈 출신 배우들" },
+      { k: "시리즈 위치", v: "《어벤져스: 엔드게임》(2019) 이후 처음 나오는 어벤져스 제목의 영화" }
+    ]
+  },
+
+  universes: [
+    {
+      id: "doom", color: "#10b981", name: "닥터 둠", nick: "위기의 중심", emoji: "💚",
+      oneLine: "과학과 마법을 모두 다루는 천재, 빅터 폰 둠.",
+      easy: "닥터 둠은 하나의 세계 이름이 아니라 '사람'이자 이번 영화의 핵심 테마예요. 본명은 빅터 폰 둠이고, 코믹스에서는 동유럽의 작은 나라 라트베리아를 다스리는 군주예요. 뛰어난 과학 천재이면서 마법까지 익힌, 마블에서 손꼽히는 라이벌이죠. 이번 영화에서는 로버트 다우니 주니어가 이 역할을 맡는다고 사전에 공식 발표됐어요.",
+      traits: ["과학+마법 천재", "라트베리아의 군주", "강철 갑옷과 녹색 망토", "엄청난 자존심", "판타스틱 4의 숙적"],
+      mustKnow: [
+        "닥터 둠은 코믹스에서 판타스틱 4의 대표 라이벌로 유명해요.",
+        "'닥터'라는 호칭은 의사가 아니라 학자로서의 자부심에서 나온 이름이에요.",
+        "배우 로버트 다우니 주니어는 예전에 MCU에서 아이언맨(토니 스타크)을 연기했어요.",
+        "영화에서의 구체적인 역할은 개봉 전에는 알 수 없으니, 코믹스 설정은 '참고용'으로만 생각해요."
+      ],
+      sources: [
+        { title: "판타스틱 4 (코믹스)", type: "comic", prev: false },
+        { title: "판타스틱 4: 퍼스트 스텝", type: "movie", prev: false },
+        { title: "아이언맨 시리즈 (RDJ 출연)", type: "movie", prev: false }
+      ]
+    },
+    {
+      id: "e616", color: "#3b82f6", name: "지구-616", nick: "우리가 아는 MCU 본 세계", emoji: "🔵",
+      oneLine: "어벤져스와 스파이더맨이 활약해 온 마블 영화의 중심 세계.",
+      easy: "아이언맨, 캡틴 아메리카, 토르, 스파이더맨 같은 히어로들이 살아온 세계예요. 코믹스에서는 메인 세계의 번호가 616이라, 팬들 사이에서 '지구-616'이라고 많이 불러요. 다만 영화 속 공식 번호 표기는 작품마다 다를 수 있어서, 이 도감에서는 '본 세계'를 가리키는 이름표로 쓸게요. 어벤져스 시리즈의 이야기 대부분이 이곳을 무대로 쌓여 왔어요.",
+      traits: ["어벤져스", "스파이더맨", "스트레인지", "인피니티 사가", "멀티버스 사가"],
+      mustKnow: [
+        "《어벤져스: 엔드게임》까지가 '인피니티 사가'로 불리는 첫 큰 이야기예요.",
+        "그 뒤로 멀티버스가 열리면서 '멀티버스 사가'가 시작됐어요.",
+        "《로키》《닥터 스트레인지: 대혼돈의 멀티버스》《스파이더맨: 노 웨이 홈》이 멀티버스 이해에 도움이 돼요.",
+        "이전 작품을 다 못 봤어도 도감의 개념 카드를 읽으면 따라올 수 있어요."
+      ],
+      sources: [
+        { title: "어벤져스: 엔드게임", type: "movie", prev: false },
+        { title: "로키", type: "series", prev: false },
+        { title: "닥터 스트레인지: 대혼돈의 멀티버스", type: "movie", prev: false },
+        { title: "스파이더맨: 노 웨이 홈", type: "movie", prev: false }
+      ]
+    },
+    {
+      id: "e828", color: "#f59e0b", name: "지구-828", nick: "판타스틱 4의 세계", emoji: "🟡",
+      oneLine: "1960년대 레트로 미래풍으로 그려진 판타스틱 4의 고향.",
+      easy: "영화 《판타스틱 4: 퍼스트 스텝》(2025)의 배경이 되는 다른 세계예요. 반짝이는 복고풍 미래 도시와 우주 모험의 분위기가 특징이에요. 리드 리처즈, 수 스톰, 조니 스톰, 벤 그림 네 사람이 한 팀을 이루는 '마블의 첫 가족'이 살고 있어요. 이 세계가 지구-616과 어떻게 이어지는지는 영화를 보면서 직접 확인하는 재미가 있어요.",
+      traits: ["판타스틱 4", "레트로 퓨처", "가족 팀", "우주 모험", "과학자 리드 리처즈"],
+      mustKnow: [
+        "판타스틱 4는 1961년 코믹스에서 시작된 마블의 '첫 히어로 팀'이에요.",
+        "《판타스틱 4: 퍼스트 스텝》은 MCU 안에서 '다른 세계'를 배경으로 한 영화예요.",
+        "닥터 둠은 코믹스에서 판타스틱 4의 가장 큰 라이벌로 알려져 있어요.",
+        "828이라는 번호는 이 세계를 구분하는 이름표 같은 거예요."
+      ],
+      sources: [
+        { title: "판타스틱 4: 퍼스트 스텝", type: "movie", prev: false },
+        { title: "판타스틱 4 (코믹스)", type: "comic", prev: false }
+      ]
+    },
+    {
+      id: "xmen", color: "#a855f7", name: "엑스맨", nick: "뮤턴트들의 세계", emoji: "🟣",
+      oneLine: "타고난 초능력자 '뮤턴트'들이 사는 이야기.",
+      easy: "엑스맨은 태어날 때부터 특별한 능력을 가진 '뮤턴트'들의 이야기예요. 코믹스와 예전 영화 시리즈에서 오래 사랑받았고, 찰스 자비에 교수의 학교와 팀으로 유명해요. 이번 영화는 이 엑스맨 계열 배우들이 출연한다고 사전에 발표돼서 많은 팬이 주목하고 있어요. 어떤 모습으로 이어지는지는 본편에서 확인할 수 있으니, 지금은 기본 설정만 알아 두면 충분해요.",
+      traits: ["뮤턴트", "자비에 영재학교", "차별과 공존", "다양한 초능력", "20세기 폭스 시절 영화"],
+      mustKnow: [
+        "뮤턴트는 유전자 때문에 능력을 타고난 사람들을 가리키는 말이에요.",
+        "MCU 이전에 엑스맨은 다른 제작사에서 만든 영화 시리즈로 먼저 알려졌어요.",
+        "《데드풀과 울버린》(2024)은 엑스맨 쪽 세계와 MCU가 만난 작품이에요.",
+        "엑스맨 영화를 몰라도 '타고난 초능력자'라는 개념만 알면 따라가기 충분해요."
+      ],
+      sources: [
+        { title: "엑스맨 (코믹스)", type: "comic", prev: false },
+        { title: "엑스맨 영화 시리즈", type: "movie", prev: false },
+        { title: "데드풀과 울버린", type: "movie", prev: false }
+      ]
+    }
+  ],
+
+  concepts: [
+    { id: "multiverse", icon: "🌌", title: "멀티버스", easy: "우리 세계 말고도 수많은 평행 세계가 동시에 존재한다는 개념이에요.", analogy: "한 건물의 층마다 다른 가게가 있는 것처럼, 세계도 층층이 따로 있어요.", detail: "마블에서는 각 세계에 서로 다른 역사와 영웅이 있어요. 어떤 세계는 우리가 아는 것과 거의 같고, 어떤 세계는 완전히 달라요. 이 세계들이 서로 닿으면서 이야기가 커져요.", prev: false },
+    { id: "variant", icon: "🪞", title: "변종(Variant)", easy: "다른 세계에서 온, 같은 인물의 또 다른 버전이에요.", analogy: "같은 곡을 다른 가수가 부른 리메이크 버전과 비슷해요.", detail: "이름과 얼굴은 닮았지만 살아온 과정이 달라서 성격과 선택도 달라요. 《로키》에서 이 개념이 자세히 소개됐어요. 같은 이름이라도 같은 사람이라고 단정하면 안 돼요.", prev: false },
+    { id: "incursion", icon: "💥", title: "인커전", easy: "서로 다른 두 세계가 부딪치는 위기를 가리키는 말이에요.", analogy: "두 길에서 달려온 차가 교차로에서 마주치는 상황을 떠올려요.", detail: "코믹스에서는 세계들이 충돌해 둘 중 하나가 사라질 수 있는 큰 사건으로 그려져요. 영화에서 어떻게 쓰일지는 아직 알 수 없으니, 코믹스 개념은 참고만 해요.", prev: false },
+    { id: "earth-number", icon: "🔢", title: "지구-숫자 이름", easy: "각 평행 세계를 구분하려고 '지구-616'처럼 번호를 붙여요.", analogy: "아파트 동·호수처럼 각 세계에 주소가 있는 거예요.", detail: "이 방식은 코믹스에서 시작됐어요. 지구-616은 코믹스의 메인 세계이고, 지구-828은 《판타스틱 4: 퍼스트 스텝》의 세계예요. 영화마다 번호를 어떻게 부르는지는 조금씩 다를 수 있어요.", prev: false },
+    { id: "mutant", icon: "🧬", title: "뮤턴트", easy: "태어날 때부터 특별한 능력을 가진 사람들이에요.", analogy: "키나 눈 색깔처럼 타고난 특징인데 능력이 있는 경우예요.", detail: "엑스맨의 핵심 개념이에요. 능력은 사람마다 달라서 어떤 이는 날씨를, 어떤 이는 마음을 읽어요. 이야기에서는 차별과 공존이라는 주제도 자주 다뤄져요.", prev: false },
+    { id: "latveria", icon: "🏰", title: "라트베리아", easy: "코믹스에서 닥터 둠이 다스리는 동유럽의 작은 가상 국가예요.", analogy: "성과 최신 연구소가 함께 있는 비밀스러운 나라를 상상해요.", detail: "실제 지도에는 없는 가상의 나라예요. 코믹스에서 닥터 둠의 본거지로 유명해요. 영화에서 어떻게 나오는지는 본편을 봐야 알 수 있어요.", prev: false },
+    { id: "doom-stark", icon: "🧠", title: "토니 스타크와 닥터 둠 이미지", easy: "닥터 둠을 연기하는 배우가 예전에 아이언맨 역을 했던 로버트 다우니 주니어예요.", analogy: "익숙한 얼굴이 전혀 다른 캐릭터로 나타나는 반전 캐스팅이에요.", detail: "토니 스타크는 천재 과학자이고, 닥터 둠도 천재 과학자 설정이라 서로 닮은 점이 있어요. 하지만 둘은 성격과 가치관이 전혀 다른 인물로 알려져 있어요. 영화에서 어떻게 보여 줄지는 아직 알 수 없어요.", prev: false },
+    { id: "sacred-timeline", icon: "⏳", title: "신성한 타임라인", easy: "《로키》에서 소개된, 시간의 흐름을 관리하는 기준 시간선이에요.", analogy: "한 줄기 큰 강이 여러 갈래 지류로 갈라지는 모습을 떠올려요.", detail: "시간 변동 당국(TVA)이 이 흐름을 지키는 역할을 했어요. 다만 《로키》 이후 상황이 크게 바뀌어서 지금은 '멀티버스가 열린 계기' 정도로만 기억하면 돼요.", prev: true },
+    { id: "kang", icon: "⏱️", title: "캉 이야기의 배경", easy: "멀티버스 사가의 초반에 큰 위협으로 소개된 인물 '정복자 캉'이에요.", analogy: "여러 세계에서 한꺼번에 나타나는 같은 이름의 강력한 적이에요.", detail: "《앤트맨과 와스프: 퀀텀매니아》와 《로키》에서 캉이 등장해요. 멀티버스 사가가 시작된 큰 계기라서, 배경지식으로 알아 두면 좋아요. 자세한 결말은 이전 작품을 직접 보면서 확인해요.", prev: true },
+    { id: "ten-rings-fantastic", icon: "🚀", title: "새로운 세계들의 만남", easy: "다른 영화 시리즈의 히어로들이 MCU에 합류해 왔어요.", analogy: "다른 반 친구들이 우리 반에 전학 오는 것과 비슷해요.", detail: "스파이더맨과 데드풀, 판타스틱 4 같은 캐릭터가 차례로 MCU와 이어지면서 세계관이 넓어졌어요. 이번 영화는 이런 만남이 한자리에 모이는 큰 무대로 기대받고 있어요.", prev: false }
+  ],
+
+  timeline: [
+    { id: "t1", order: 1, era: "2008~2019", title: "인피니티 사가", text: "《아이언맨》에서 시작해 《어벤져스: 엔드게임》까지 이어진 MCU의 첫 큰 이야기예요. 이 시기에 어벤져스라는 팀과 주요 영웅들이 자리를 잡았어요.", universe: "e616", from: "아이언맨 ~ 어벤져스: 엔드게임", prev: true },
+    { id: "t2", order: 2, era: "2021", title: "《로키》로 열린 멀티버스 문", text: "《로키》에서 변종과 시간선이라는 개념이 본격 소개됐어요. 멀티버스 사가의 중요한 입구가 된 작품이에요.", universe: "e616", from: "로키 시즌 1", prev: true },
+    { id: "t3", order: 3, era: "2021", title: "《스파이더맨: 노 웨이 홈》", text: "다른 세계의 스파이더맨들이 한자리에 모인 작품이에요. 멀티버스가 영화 속에서 크게 체감된 순간이었어요.", universe: "e616", from: "스파이더맨: 노 웨이 홈", prev: true },
+    { id: "t4", order: 4, era: "2022", title: "《닥터 스트레인지: 대혼돈의 멀티버스》", text: "스트레인지와 아메리카 차베스가 여러 세계를 오가며 모험하는 이야기예요. 멀티버스의 위험성과 매력이 함께 소개됐어요.", universe: "e616", from: "닥터 스트레인지: 대혼돈의 멀티버스", prev: true },
+    { id: "t5", order: 5, era: "2023", title: "《앤트맨과 와스프: 퀀텀매니아》", text: "양자 영역에서 멀티버스 사가의 큰 위협 캉이 소개됐어요. 이후 이야기의 방향을 잡아 준 작품으로 알려져 있어요.", universe: "e616", from: "앤트맨과 와스프: 퀀텀매니아", prev: true },
+    { id: "t6", order: 6, era: "2024", title: "《데드풀과 울버린》", text: "엑스맨 계열 인물들이 MCU와 만난 작품이에요. 다른 영화 시리즈의 캐릭터가 MCU로 이어진 사례로 기억하면 좋아요.", universe: "xmen", from: "데드풀과 울버린", prev: true },
+    { id: "t7", order: 7, era: "2024", title: "닥터 둠 배우 발표", text: "샌디에이고 코믹콘에서 로버트 다우니 주니어가 닥터 둠 역으로 합류한다고 발표됐어요. 루소 형제의 복귀 소식도 함께 알려졌어요.", universe: "doom", from: "마블 스튜디오 공식 발표", prev: false },
+    { id: "t8", order: 8, era: "2025", title: "《판타스틱 4: 퍼스트 스텝》", text: "지구-828을 배경으로 한 판타스틱 4 영화가 공개됐어요. 코믹스에서 둠의 라이벌로 알려진 팀이라 이번 영화와 연결해서 관심을 받았어요.", universe: "e828", from: "판타스틱 4: 퍼스트 스텝", prev: false },
+    { id: "t9", order: 9, era: "2026", title: "《어벤져스: 둠스데이》 개봉", text: "루소 형제가 연출하고 여러 세계의 인물들이 모이는 영화가 북미에서 12월 18일에 개봉해요. 본편 내용은 극장에서 직접 확인해요.", universe: "doom", from: "어벤져스: 둠스데이", prev: false }
+  ]
+};
+
+window.DATA_CHARS = [
+{id:"doctor-doom",name:"닥터 둠",alias:"라트베리아의 군주 빅터 폰 둠",actor:"로버트 다우니 주니어",universe:"doom",role:"빌런",emoji:"👑",rarity:"S",
+ tagline:"과학도 마법도, 내가 다 지배한다!",
+ intro:"닥터 둠은 마블 코믹스 최고의 라이벌 악당으로 꼽혀요. 천재 과학자이자 강력한 마법사이고, 자기를 세상의 지배자라고 믿어요. 늘 금속 가면과 초록 망토 차림이에요.",
+ origin:"동유럽의 작은 나라 라트베리아를 다스리는 군주예요. 코믹스에서는 어린 시절 마법을 접하고, 대학 시절 리드 리처즈와 라이벌이 되었다고 해요.",
+ powers:["천재적인 과학 기술","강력한 마법","로봇 '둠봇' 군단","갑옷 무장","뛰어난 전략·정치력"],
+ stats:{str:7,spd:5,int:10,dur:8,cmb:6,spc:9},
+ mustWatch:["판타스틱 4: 새로운 출발(2025)","어벤져스: 엔드게임","닥터 스트레인지: 대혼돈의 멀티버스"],
+ funFact:"코믹스에서 닥터 둠은 외교관 면책 특권을 가진 한 나라의 군주이기도 해요.",prev:false},
+{id:"thor",name:"토르",alias:"천둥의 신",actor:"크리스 헴스워스",universe:"e616",role:"영웅",emoji:"⚡",rarity:"S",
+ tagline:"번개를 부르는 아스가르드의 전사!",
+ intro:"토르는 천둥과 번개를 다루는 아스가르드의 신이에요. 큰 망치와 도끼로 싸우는 강력한 전사예요. 호탕하고 유머 있는 성격으로 인기가 많아요.",
+ origin:"아스가르드 왕 오딘의 아들로 태어났어요. 어벤져스의 창립 멤버로 지구를 여러 번 지켰어요.",
+ powers:["천둥·번개 조종","하늘을 나는 능력","초인적인 힘","신의 수명과 회복력","강력한 무기 사용"],
+ stats:{str:10,spd:7,int:5,dur:9,cmb:9,spc:9},
+ mustWatch:["토르: 천둥의 신","어벤져스","토르: 러브 앤 썬더"],
+ funFact:"토르의 이름은 북유럽 신화의 천둥의 신 '토르'에서 왔어요.",prev:false},
+{id:"loki",name:"로키",alias:"장난의 신",actor:"톰 히들스턴",universe:"e616",role:"안티히어로",emoji:"🎭",rarity:"S",
+ tagline:"진짜 속마음은 나만 알지!",
+ intro:"로키는 변신과 환상 마법, 말솜씨가 뛰어난 장난의 신이에요. 때로는 적, 때로는 동료라서 속을 알 수 없어요. 그래서 더 매력적인 캐릭터예요.",
+ origin:"아스가르드에서 토르의 동생으로 자랐어요. 이전 작품에서 여러 번 편을 바꾸었고, 독자 시리즈 '로키'에서도 활약했어요.",
+ powers:["환상 마법","변신","순간이동","분신 만들기","뛰어난 말솜씨"],
+ stats:{str:5,spd:6,int:9,dur:7,cmb:6,spc:9},
+ mustWatch:["토르: 천둥의 신","어벤져스","로키(디즈니+ 시리즈)"],
+ funFact:"로키가 쓰는 '뿔 달린 투구'는 코믹스 때부터 상징 같은 소품이에요.",prev:true},
+{id:"sam-wilson",name:"캡틴 아메리카 샘 윌슨",alias:"팔콘 · 새로운 캡틴 아메리카",actor:"앤서니 마키",universe:"e616",role:"영웅",emoji:"🦅",rarity:"A",
+ tagline:"방패를 이어받은 하늘의 수호자!",
+ intro:"샘 윌슨은 날개 장비를 입고 하늘을 나는 영웅이에요. 이제는 캡틴 아메리카의 방패를 들고 싸워요. 따뜻하고 책임감이 강한 리더예요.",
+ origin:"군인 출신이고 상담 활동도 했어요. 이전 작품에서 스티브 로저스에게 방패를 건네받았어요.",
+ powers:["날개 장비 비행","방패 전투","뛰어난 공중 전술","리더십","드론 '레드윙'"],
+ stats:{str:6,spd:6,int:7,dur:6,cmb:8,spc:5},
+ mustWatch:["캡틴 아메리카: 윈터 솔져","어벤져스: 엔드게임","팔콘과 윈터 솔져","캡틴 아메리카: 브레이브 뉴 월드"],
+ funFact:"코믹스에서 샘 윌슨은 마블 최초의 아프리카계 미국인 슈퍼히어로로 알려져 있어요.",prev:true},
+{id:"bucky",name:"버키 반즈",alias:"윈터 솔져",actor:"세바스찬 스탠",universe:"e616",role:"안티히어로",emoji:"🦾",rarity:"A",
+ tagline:"과거는 무겁지만, 앞으로 나아간다!",
+ intro:"버키는 금속 팔을 가진 전직 암살자예요. 스티브 로저스의 가장 오랜 친구이기도 해요. 지금은 과거를 이겨내고 선한 편에서 싸워요.",
+ origin:"2차 세계대전 때 캡틴 아메리카의 동료였어요. 이후 오랫동안 적에게 이용당한 아픈 과거가 있어요.",
+ powers:["금속 의수","초인적인 힘","총기와 격투 전문가","빠른 회복력","스파이 기술"],
+ stats:{str:7,spd:6,int:6,dur:7,cmb:9,spc:3},
+ mustWatch:["캡틴 아메리카: 퍼스트 어벤져","캡틴 아메리카: 윈터 솔져","팔콘과 윈터 솔져"],
+ funFact:"버키의 금속 팔은 영화마다 디자인이 조금씩 달라요.",prev:true},
+{id:"shuri",name:"슈리",alias:"블랙 팬서",actor:"레티티아 라이트",universe:"e616",role:"영웅",emoji:"🐆",rarity:"A",
+ tagline:"천재 공학자가 이제 팬서의 힘까지!",
+ intro:"슈리는 와칸다의 천재 과학자예요. 첨단 기술로 수많은 장비를 만들어요. 이제는 블랙 팬서의 이름을 잇는 인물이에요.",
+ origin:"와칸다 왕가의 공주예요. 오빠 티찰라와 함께 와칸다의 기술을 이끌었어요.",
+ powers:["천재적 공학","비브라늄 슈트","허브로 얻은 초인적 힘","빠른 반사신경","첨단 무기 개발"],
+ stats:{str:6,spd:7,int:10,dur:6,cmb:7,spc:6},
+ mustWatch:["블랙 팬서","어벤져스: 인피니티 워","블랙 팬서: 와칸다 포에버"],
+ funFact:"코믹스에서 슈리는 마블의 '최고 천재' 순위에도 자주 오르는 캐릭터예요.",prev:true},
+{id:"ant-man",name:"앤트맨 스콧 랭",alias:"몸 크기를 바꾸는 히어로",actor:"폴 러드",universe:"e616",role:"영웅",emoji:"🐜",rarity:"B",
+ tagline:"작아져도 용기는 커진다!",
+ intro:"스콧 랭은 슈트를 입고 몸 크기를 줄이거나 키우는 영웅이에요. 개미와도 소통해요. 가볍고 재치 있는 말투로 분위기를 풀어줘요.",
+ origin:"원래 엔지니어였고, 한 가족의 아빠예요. 핌 입자 기술로 앤트맨이 되었어요.",
+ powers:["크기 축소","거대화","개미 소통·지휘","핌 입자 슈트","수준급 전자기기 지식"],
+ stats:{str:5,spd:5,int:7,dur:5,cmb:6,spc:7},
+ mustWatch:["앤트맨","캡틴 아메리카: 시빌 워","앤트맨과 와스프: 퀀텀매니아"],
+ funFact:"앤트맨 슈트에는 크기를 줄여도 힘을 유지하는 설정이 있어요.",prev:false},
+{id:"yelena",name:"옐레나 벨로바",alias:"블랙 위도우",actor:"플로렌스 퓨",universe:"e616",role:"안티히어로",emoji:"🕷️",rarity:"A",
+ tagline:"재치와 주먹을 동시에!",
+ intro:"옐레나는 훈련받은 스파이이자 격투 전문가예요. 시니컬한 농담을 잘하지만 가족을 아끼는 따뜻한 마음이 있어요.",
+ origin:"나타샤 로마노프와 함께 자란 가족 같은 사이예요. 독립 후에는 자기 길을 찾고 있어요.",
+ powers:["격투술","스파이 기술","총기 사용","민첩한 곡예","뛰어난 관찰력"],
+ stats:{str:5,spd:7,int:7,dur:5,cmb:9,spc:2},
+ mustWatch:["블랙 위도우","호크아이(디즈니+ 시리즈)","썬더볼츠*"],
+ funFact:"옐레나의 장난스러운 말투는 팬들 사이에서 큰 인기 포인트예요.",prev:true},
+{id:"red-guardian",name:"레드 가디언",alias:"알렉세이 쇼스타코프",actor:"데이비드 하버",universe:"e616",role:"안티히어로",emoji:"🛡️",rarity:"B",
+ tagline:"소련 최강의 슈퍼 솔저(본인 주장)!",
+ intro:"레드 가디언은 덩치 큰 소련 출신 슈퍼 솔저예요. 허풍도 심하지만 정이 많아요. 방패를 들고 힘으로 밀어붙여요.",
+ origin:"과거 소련의 슈퍼 솔저 프로젝트에 참여했어요. 이후 오랫동안 세상과 떨어져 지냈어요.",
+ powers:["초인적인 힘","방패 전투","격투술","뛰어난 체력","과장된 허세"],
+ stats:{str:8,spd:4,int:4,dur:7,cmb:7,spc:3},
+ mustWatch:["블랙 위도우","썬더볼츠*"],
+ funFact:"자기가 소련의 캡틴 아메리카라고 자랑하는 모습이 유명해요.",prev:false},
+{id:"us-agent",name:"U.S. 에이전트",alias:"존 워커",actor:"와이엇 러셀",universe:"e616",role:"미스터리",emoji:"🔰",rarity:"B",
+ tagline:"방패를 든 또 다른 '캡틴'!",
+ intro:"존 워커는 미국 정부가 내세운 새로운 방패 전사예요. 강한 힘과 자부심이 있지만 영웅인지 아닌지가 늘 논쟁거리예요.",
+ origin:"군에서 훈련을 받은 전사예요. 이전 시리즈에서 한 번 등장해 주목받았어요.",
+ powers:["초인적인 힘(혈청)","방패 전투","군사 전술","격투술","강한 체력"],
+ stats:{str:8,spd:5,int:5,dur:7,cmb:8,spc:3},
+ mustWatch:["팔콘과 윈터 솔져","썬더볼츠*"],
+ funFact:"코믹스에서 존 워커는 한때 '캡틴 아메리카' 이름을 쓴 적이 있어요.",prev:true},
+{id:"ghost",name:"고스트",alias:"실체가 없는 암살자",actor:"해나 존-카멘",universe:"e616",role:"안티히어로",emoji:"👻",rarity:"A",
+ tagline:"사라지는 건 순식간!",
+ intro:"고스트는 몸을 투명하게 만들고 벽도 통과하는 능력자예요. 그 능력 때문에 늘 고통을 안고 살아요.",
+ origin:"과거 사고로 몸이 불안정해진 인물이에요. 치료 방법을 찾는 여정이 있었어요.",
+ powers:["투명화","벽 통과","순간 이동에 가까운 이동","잠입","고속 전투"],
+ stats:{str:5,spd:8,int:6,dur:4,cmb:7,spc:8},
+ mustWatch:["앤트맨과 와스프"],
+ funFact:"코믹스의 고스트는 정체가 철저한 비밀로 유명한 첩보 요원이에요.",prev:false},
+{id:"shang-chi",name:"샹치",alias:"텐 링즈의 마스터",actor:"시무 리우",universe:"e616",role:"영웅",emoji:"🥋",rarity:"A",
+ tagline:"전설의 무술과 열 개의 반지!",
+ intro:"샹치는 무술의 달인이에요. 열 개의 반지 '텐 링즈'를 다루는 힘도 갖고 있어요. 평범한 일상을 좋아하는 소탈한 영웅이에요.",
+ origin:"무술 가문 아래서 어릴 때부터 훈련을 받았어요. 이후 자기 길을 선택했어요.",
+ powers:["쿵푸 무술","텐 링즈 사용","빠른 반사신경","기 에너지 활용","곡예적인 전투"],
+ stats:{str:7,spd:8,int:6,dur:6,cmb:10,spc:7},
+ mustWatch:["샹치와 텐 링즈의 전설"],
+ funFact:"샹치는 마블 영화 최초의 아시아계 주연 슈퍼히어로예요.",prev:false},
+{id:"mbaku",name:"엠바쿠",alias:"자바리 부족의 지도자",actor:"윈스턴 듀크",universe:"e616",role:"영웅",emoji:"🦍",rarity:"B",
+ tagline:"산속의 거인, 마음은 따뜻해요!",
+ intro:"엠바쿠는 와칸다의 산악 부족 '자바리'의 지도자예요. 몸이 아주 크고 힘이 세요. 처음엔 거칠어 보여도 의리가 깊어요.",
+ origin:"와칸다 왕국의 다섯 부족 가운데 한 부족을 이끌어요. 고유한 문화를 자랑스러워해요.",
+ powers:["엄청난 괴력","전통 무예","뛰어난 체력","부족 통솔력","높은 지형 적응"],
+ stats:{str:9,spd:4,int:5,dur:8,cmb:7,spc:2},
+ mustWatch:["블랙 팬서","어벤져스: 인피니티 워","블랙 팬서: 와칸다 포에버"],
+ funFact:"엠바쿠는 코믹스에서도 '맨-에이프'라는 이름으로 불려요.",prev:false},
+{id:"namor",name:"네이머",alias:"탈로칸의 왕",actor:"테노치 우에르타",universe:"e616",role:"안티히어로",emoji:"🌊",rarity:"S",
+ tagline:"바다의 왕이 육지를 바라본다!",
+ intro:"네이머는 바다 속 왕국을 다스리는 군주예요. 물속에서 엄청난 힘을 내고 하늘도 날 수 있어요. 자존심이 세서 쉽게 타협하지 않아요.",
+ origin:"수중 왕국 탈로칸의 지도자예요. 코믹스에서는 마블의 아주 오래된 캐릭터 중 하나예요.",
+ powers:["초인적인 힘","비행","수중 호흡","빠른 수영","강한 내구력"],
+ stats:{str:9,spd:8,int:6,dur:9,cmb:8,spc:6},
+ mustWatch:["블랙 팬서: 와칸다 포에버"],
+ funFact:"네이머는 마블에서 가장 오래된 슈퍼히어로 중 하나로 꼽혀요.",prev:true},
+{id:"bob-sentry",name:"보브",alias:"센트리(밥)",actor:"루이스 풀먼",universe:"e616",role:"미스터리",emoji:"☀️",rarity:"A",
+ tagline:"그의 힘은 '태양 천 개'에 비유돼요!",
+ intro:"보브(밥)는 코믹스에서 센트리라는 이름으로 불리는 거대한 힘의 인물이에요. 평소엔 소심하지만 숨은 힘이 엄청나다고 해요.",
+ origin:"코믹스에서는 한 실험으로 능력을 얻었다는 설정이에요. 영화에서는 이전 작품에 등장했어요.",
+ powers:["엄청난 에너지","비행","초인적인 힘","높은 내구력","강력한 광선"],
+ stats:{str:10,spd:8,int:3,dur:10,cmb:4,spc:9},
+ mustWatch:["썬더볼츠*"],
+ funFact:"코믹스 팬들은 센트리를 '마블 최강급' 후보로 자주 언급해요.",prev:true},
+{id:"torres",name:"호아킨 토레스",alias:"팔콘",actor:"대니 라미레즈",universe:"e616",role:"영웅",emoji:"🪽",rarity:"C",
+ tagline:"새로운 날개, 새로운 세대!",
+ intro:"토레스는 하늘을 나는 장비를 쓰는 젊은 영웅이에요. 이전 팔콘의 뒤를 이어 활동하고 있어요. 열정과 성장 가능성이 큰 신예예요.",
+ origin:"군 출신이고, 샘 윌슨을 존경해서 그의 뒤를 잇게 되었어요.",
+ powers:["날개 장비 비행","공중 전투","빠른 판단력","팀워크","군사 훈련"],
+ stats:{str:4,spd:6,int:5,dur:4,cmb:6,spc:4},
+ mustWatch:["팔콘과 윈터 솔져","캡틴 아메리카: 브레이브 뉴 월드"],
+ funFact:"토레스는 코믹스에서도 팔콘의 이름을 잇는 인물이에요.",prev:true},
+{id:"reed",name:"리드 리처즈",alias:"미스터 판타스틱",actor:"페드로 파스칼",universe:"e828",role:"영웅",emoji:"🧪",rarity:"S",
+ tagline:"몸이 고무처럼 늘어나는 천재 과학자!",
+ intro:"리드 리처즈는 몸을 마음대로 늘이고 구부릴 수 있는 천재 과학자예요. 판타스틱 포의 리더로 가족을 가장 소중하게 생각해요.",
+ origin:"우주 비행 중 우주선에서 노출된 우주 방사선으로 능력을 얻었다는 게 코믹스의 설정이에요.",
+ powers:["몸 늘이기","천재적인 과학 지식","형태 변형","발명","리더십"],
+ stats:{str:4,spd:5,int:10,dur:7,cmb:4,spc:8},
+ mustWatch:["판타스틱 4: 새로운 출발(2025)"],
+ funFact:"리드는 마블 세계에서 손꼽히는 천재 중 한 명으로 꼽혀요.",prev:false},
+{id:"sue",name:"수 스톰",alias:"인비저블 우먼",actor:"바네사 커비",universe:"e828",role:"영웅",emoji:"🫥",rarity:"A",
+ tagline:"보이지 않는 보호막의 달인!",
+ intro:"수 스톰은 몸을 투명하게 만들고 힘의 장막을 만들어요. 판타스틱 포의 정신적 중심이자 가장 강한 멤버로 꼽혀요.",
+ origin:"리드와 함께 우주 방사선으로 능력을 얻었어요. 가족과 팀을 지키는 데 앞장서요.",
+ powers:["투명화","힘의 장막(포스 필드)","보호막 확장","공격용 에너지","정신 집중"],
+ stats:{str:4,spd:5,int:8,dur:6,cmb:5,spc:9},
+ mustWatch:["판타스틱 4: 새로운 출발(2025)"],
+ funFact:"코믹스에서 수의 힘의 장막은 매우 단단해서 최강급 방어로 유명해요.",prev:false},
+{id:"johnny",name:"조니 스톰",alias:"휴먼 토치",actor:"조지프 퀸",universe:"e828",role:"영웅",emoji:"🔥",rarity:"A",
+ tagline:"불꽃 타오르는 개구쟁이 막내!",
+ intro:"조니 스톰은 온몸에 불을 붙여 하늘을 나는 영웅이에요. 장난기 많고 자신만만하지만 팀에 활력을 주는 분위기 메이커예요.",
+ origin:"수의 동생이고, 같은 사고로 불의 힘을 얻었어요.",
+ powers:["불꽃 생성","비행","화염 조종","열에 대한 내성","고온 공격"],
+ stats:{str:4,spd:8,int:5,dur:5,cmb:6,spc:8},
+ mustWatch:["판타스틱 4: 새로운 출발(2025)"],
+ funFact:"조니의 외침 '플레임 온!'은 코믹스의 상징 대사예요.",prev:false},
+{id:"ben",name:"벤 그림",alias:"씽",actor:"에본 모스-바크라크",universe:"e828",role:"영웅",emoji:"🪨",rarity:"A",
+ tagline:"돌 같은 몸, 마음은 솜사탕!",
+ intro:"벤 그림은 온몸이 단단한 바위로 덮인 괴력의 영웅이에요. 겉모습은 무섭지만 가장 따뜻한 마음을 가진 팀의 맏형이에요.",
+ origin:"리드의 오랜 친구예요. 같은 사고로 바위 같은 몸이 되었어요.",
+ powers:["초인적인 괴력","돌 같은 몸","높은 내구력","격투술","지치지 않는 체력"],
+ stats:{str:10,spd:3,int:5,dur:10,cmb:7,spc:2},
+ mustWatch:["판타스틱 4: 새로운 출발(2025)"],
+ funFact:"벤의 유명한 외침 '잇츠 클로버링 타임!'은 코믹스의 대표 명대사예요.",prev:false},
+{id:"professor-x",name:"프로페서 X",alias:"찰스 자비에",actor:"패트릭 스튜어트",universe:"xmen",role:"영웅",emoji:"🧠",rarity:"S",
+ tagline:"생각만으로 마음을 읽는 스승!",
+ intro:"찰스 자비에는 사람의 마음을 읽고 조종하는 강력한 텔레파시 능력자예요. X맨의 스승으로 돌봄 학교를 세웠어요.",
+ origin:"휠체어를 타지만 세계 최강급 두뇌 능력자예요. 뮤턴트와 인간의 평화를 꿈꿔요.",
+ powers:["텔레파시","정신 조종","기억 읽기","탐지 장치 '세레브로'","뛰어난 리더십"],
+ stats:{str:2,spd:2,int:10,dur:3,cmb:2,spc:10},
+ mustWatch:["엑스맨","엑스맨 2","로건"],
+ funFact:"찰스의 학교는 코믹스에서 '재능 있는 아이들을 위한 자비에 학교'로 불려요.",prev:false},
+{id:"magneto",name:"매그니토",alias:"에릭 렌셔",actor:"이언 매켈런",universe:"xmen",role:"안티히어로",emoji:"🧲",rarity:"S",
+ tagline:"금속은 나의 손짓 하나로!",
+ intro:"매그니토는 자기장을 마음대로 다루는 강력한 뮤턴트예요. 찰스의 오랜 친구이자 라이벌로, 뮤턴트를 지키려는 신념이 강해요.",
+ origin:"어린 시절의 아픈 경험이 그의 신념을 만들었어요. 코믹스에서는 때로 영웅, 때로 악당이에요.",
+ powers:["자기장 조종","금속 변형","비행","보호막 생성","강력한 의지"],
+ stats:{str:4,spd:5,int:8,dur:6,cmb:6,spc:10},
+ mustWatch:["엑스맨","엑스맨: 퍼스트 클래스","엑스맨: 데이즈 오브 퓨처 패스트"],
+ funFact:"매그니토의 헬멧은 찰스의 텔레파시를 막기 위한 것으로 유명해요.",prev:false},
+{id:"cyclops",name:"사이클롭스",alias:"스콧 서머스",actor:"제임스 마스든",universe:"xmen",role:"영웅",emoji:"🕶️",rarity:"A",
+ tagline:"눈에서 나가는 강력한 빔!",
+ intro:"스콧 서머스는 눈에서 강력한 광선을 쏘는 X맨의 리더예요. 특수 안경으로 능력을 조절해요. 진지하고 책임감이 강해요.",
+ origin:"찰스의 학교에서 자랐어요. 팀 리더로서 동료를 이끌어요.",
+ powers:["광학 광선","정밀 조준","리더십","전략 능력","특수 바이저"],
+ stats:{str:4,spd:4,int:7,dur:5,cmb:7,spc:8},
+ mustWatch:["엑스맨","엑스맨 2"],
+ funFact:"사이클롭스의 안경이 없으면 광선을 멈추기 어렵다는 설정이 있어요.",prev:false},
+{id:"beast",name:"비스트",alias:"행크 맥코이",actor:"켈시 그래머",universe:"xmen",role:"영웅",emoji:"🦁",rarity:"A",
+ tagline:"과학자의 두뇌, 맹수의 힘!",
+ intro:"비스트는 푸른 털과 동물적인 힘을 가진 천재 과학자예요. 박식하고 점잖은 말투가 특징이에요.",
+ origin:"뛰어난 지성으로 의학·유전학 분야에서 활약해요. 오랫동안 X맨과 함께해 왔어요.",
+ powers:["초인적인 힘","민첩함","뛰어난 지능","높은 회복력","과학·의학 지식"],
+ stats:{str:8,spd:7,int:9,dur:7,cmb:7,spc:3},
+ mustWatch:["엑스맨: 최후의 전쟁","엑스맨: 퍼스트 클래스"],
+ funFact:"비스트는 '예의 바른 과학자 맹수'로 팬들의 사랑을 받아요.",prev:false},
+{id:"mystique",name:"미스틱",alias:"레이븐 다크홀름",actor:"레베카 로메인",universe:"xmen",role:"안티히어로",emoji:"🎭",rarity:"A",
+ tagline:"누구든 될 수 있어요!",
+ intro:"미스틱은 원하는 사람의 모습으로 변신하는 뮤턴트예요. 푸른 피부가 본래 모습이에요. 영리하고 신출귀몰해요.",
+ origin:"오랫동안 매그니토와 같은 편에서 활동했어요. 코믹스에서도 복잡한 입장이에요.",
+ powers:["완벽한 변신","잠입","격투술","빠른 회복력","목소리 모방"],
+ stats:{str:5,spd:7,int:7,dur:5,cmb:8,spc:7},
+ mustWatch:["엑스맨","엑스맨: 퍼스트 클래스"],
+ funFact:"미스틱은 나이를 거의 먹지 않는 것으로 코믹스에서 알려져 있어요.",prev:false},
+{id:"nightcrawler",name:"나이트크롤러",alias:"커트 와그너",actor:"앨런 커밍",universe:"xmen",role:"영웅",emoji:"🌀",rarity:"A",
+ tagline:"순간 이동, 푸른 연기와 함께!",
+ intro:"나이트크롤러는 푸른 피부와 꼬리를 가진 뮤턴트예요. 순간이동으로 어디든 눈 깜짝할 새에 이동해요. 신앙심이 깊고 유쾌해요.",
+ origin:"곡예사 출신이에요. 외모 때문에 어려움을 겪었지만 밝은 성격을 잃지 않아요.",
+ powers:["순간이동","곡예와 검술","벽 타기","그림자 속 은신","빠른 반사신경"],
+ stats:{str:5,spd:9,int:6,dur:4,cmb:8,spc:8},
+ mustWatch:["엑스맨 2"],
+ funFact:"순간이동할 때 나는 푸른 연기와 '밤프!' 소리가 상징이에요.",prev:false},
+{id:"gambit",name:"갬빗",alias:"렘리 르보",actor:"채닝 테이텀",universe:"xmen",role:"안티히어로",emoji:"🃏",rarity:"A",
+ tagline:"카드 한 장으로 폭발을!",
+ intro:"갬빗은 물건에 에너지를 담아 폭발시키는 능력자예요. 카드를 던져 싸우고, 능글맞고 매력적인 남부 말투로 유명해요.",
+ origin:"루이지애나 뉴올리언스 출신 도둑이에요. 코믹스에서는 X맨의 인기 멤버예요.",
+ powers:["에너지 충전","카드 폭발","봉(스태프) 전투","빠른 반사신경","도둑 기술"],
+ stats:{str:4,spd:7,int:6,dur:4,cmb:8,spc:8},
+ mustWatch:["엑스맨 탄생: 울버린"],
+ funFact:"갬빗은 코믹스에서도 카드 던지기 기술로 유명해요.",prev:false}
+];
+
+window.DATA_REL = {
+  groups: [
+    { id: "doom", name: "닥터 둠", color: "#10b981" },
+    { id: "e616", name: "지구-616", color: "#3b82f6" },
+    { id: "e828", name: "지구-828", color: "#f59e0b" },
+    { id: "xmen", name: "엑스맨", color: "#a855f7" },
+    { id: "faction", name: "세력/장소", color: "#e5e7eb" }
+  ],
+  nodes: [
+    { id: "doom", label: "닥터 둠", group: "doom", type: "char", emoji: "👑", desc: "라트베리아를 다스리는 천재 과학자이자 마법사로, 코믹스 최고의 악당으로 꼽혀요." },
+    { id: "thor", label: "토르", group: "e616", type: "char", emoji: "⚡", desc: "번개와 망치를 다루는 아스가르드의 왕자이자 어벤져스의 창립 멤버예요." },
+    { id: "loki", label: "로키", group: "e616", type: "char", emoji: "🐍", desc: "장난과 속임수의 신이자 토르의 의붓동생이에요." },
+    { id: "sam-wilson", label: "샘 윌슨", group: "e616", type: "char", emoji: "🦅", desc: "팔콘으로 활약하다 캡틴 아메리카 방패를 이어받은 영웅이에요." },
+    { id: "bucky", label: "버키 반스", group: "e616", type: "char", emoji: "🦾", desc: "금속 팔을 가진 전직 윈터 솔저로, 지금은 영웅의 길을 걷고 있어요." },
+    { id: "shuri", label: "슈리", group: "e616", type: "char", emoji: "🐆", desc: "와칸다의 천재 과학자로, 블랙 팬서의 이름을 이어받았어요." },
+    { id: "ant-man", label: "앤트맨", group: "e616", type: "char", emoji: "🐜", desc: "몸을 아주 작게 줄일 수 있는 스콧 랭이에요." },
+    { id: "yelena", label: "옐레나 벨로바", group: "e616", type: "char", emoji: "🕷️", desc: "블랙 위도우 훈련을 받은 거침없는 요원이에요." },
+    { id: "red-guardian", label: "레드 가디언", group: "e616", type: "char", emoji: "🛡️", desc: "소련이 만든 슈퍼 솔저로, 허풍이 센 괴력 아저씨예요." },
+    { id: "us-agent", label: "U.S. 에이전트", group: "e616", type: "char", emoji: "🇺🇸", desc: "존 워커가 쓰는 이름으로, 정부가 내세운 방패의 주인이에요." },
+    { id: "ghost", label: "고스트", group: "e616", type: "char", emoji: "👻", desc: "몸이 투명해지고 벽도 통과하는 능력을 가진 요원이에요." },
+    { id: "shang-chi", label: "샹치", group: "e616", type: "char", emoji: "🥋", desc: "텐 링즈를 이어받은 쿵푸 마스터예요." },
+    { id: "mbaku", label: "음바쿠", group: "e616", type: "char", emoji: "🦍", desc: "와칸다 자발리 부족의 우직한 지도자예요." },
+    { id: "namor", label: "네이머", group: "e616", type: "char", emoji: "🔱", desc: "해저 왕국 탈로칸을 다스리는 하늘을 나는 바다의 왕이에요." },
+    { id: "bob-sentry", label: "밥(센트리)", group: "e616", type: "char", emoji: "🌟", desc: "평범해 보이지만 엄청난 힘을 숨긴 인물이에요." },
+    { id: "torres", label: "호아킨 토레스", group: "e616", type: "char", emoji: "🪽", desc: "샘 윌슨의 뒤를 이어 팔콘이 된 젊은 영웅이에요." },
+    { id: "reed", label: "리드 리처즈", group: "e828", type: "char", emoji: "🧪", desc: "몸을 고무처럼 늘리는 천재 과학자이자 판타스틱 포의 리더예요." },
+    { id: "sue", label: "수 스톰", group: "e828", type: "char", emoji: "🫥", desc: "투명해지고 보호막을 만드는 인비저블 우먼이에요." },
+    { id: "johnny", label: "조니 스톰", group: "e828", type: "char", emoji: "🔥", desc: "온몸에 불을 붙여 하늘을 나는 휴먼 토치예요." },
+    { id: "ben", label: "벤 그림", group: "e828", type: "char", emoji: "🪨", desc: "바위 같은 몸을 가진 힘센 씽(The Thing)이에요." },
+    { id: "professor-x", label: "프로페서 X", group: "xmen", type: "char", emoji: "🧠", desc: "마음을 읽는 최강 텔레파시 능력자이자 엑스맨의 스승이에요." },
+    { id: "magneto", label: "매그니토", group: "xmen", type: "char", emoji: "🧲", desc: "자기장을 마음대로 다루는 돌연변이 지도자예요." },
+    { id: "cyclops", label: "사이클롭스", group: "xmen", type: "char", emoji: "👓", desc: "눈에서 강력한 광선을 쏘는 엑스맨의 리더예요." },
+    { id: "beast", label: "비스트", group: "xmen", type: "char", emoji: "🦁", desc: "푸른 털과 괴력을 지닌 박학다식한 과학자예요." },
+    { id: "mystique", label: "미스틱", group: "xmen", type: "char", emoji: "🎭", desc: "누구로든 변신할 수 있는 변신술사예요." },
+    { id: "nightcrawler", label: "나이트크롤러", group: "xmen", type: "char", emoji: "🌀", desc: "순간이동을 하는 푸른 피부의 다정한 돌연변이예요." },
+    { id: "gambit", label: "갬빗", group: "xmen", type: "char", emoji: "🃏", desc: "카드에 에너지를 담아 던지는 뉴올리언스 출신 도박사예요." },
+
+    { id: "avengers", label: "어벤져스", group: "faction", type: "faction", emoji: "🅰️", desc: "지구를 지키려고 모인 슈퍼히어로 팀이에요." },
+    { id: "thunderbolts", label: "썬더볼츠", group: "faction", type: "faction", emoji: "⚡️", desc: "문제아와 전직 악당이 모인 비밀 임무 팀이에요." },
+    { id: "fantastic-four", label: "판타스틱 포", group: "e828", type: "faction", emoji: "4️⃣", desc: "우주 방사선으로 능력을 얻은 가족 같은 히어로 팀이에요." },
+    { id: "x-men-team", label: "엑스맨", group: "xmen", type: "faction", emoji: "✖️", desc: "돌연변이의 권리를 지키며 세상과 공존하려는 팀이에요." },
+    { id: "wakanda", label: "와칸다", group: "e616", type: "faction", emoji: "🌍", desc: "비브라늄으로 발전한 아프리카의 첨단 왕국이에요." },
+    { id: "talokan", label: "탈로칸", group: "e616", type: "faction", emoji: "🌊", desc: "바닷속에 숨은 고대 왕국이에요." },
+    { id: "latveria", label: "라트베리아", group: "doom", type: "faction", emoji: "🏰", desc: "닥터 둠이 지배하는 동유럽의 작은 나라예요." },
+    { id: "tva", label: "TVA", group: "e616", type: "faction", emoji: "⏳", desc: "시간의 흐름을 관리하는 비밀 조직이에요." }
+  ],
+  edges: [
+    { from: "thor", to: "loki", type: "family", label: "의붓형제", explain: "토르와 로키는 같은 가정에서 자란 형제예요. 자주 싸우지만 마음 깊은 곳엔 정이 있어요.", prev: false },
+    { from: "thor", to: "avengers", type: "team", label: "창립 멤버", explain: "토르는 어벤져스의 첫 멤버 중 한 명이에요.", prev: false },
+    { from: "loki", to: "avengers", type: "rival", label: "첫 번째 적", explain: "로키는 뉴욕 전투에서 어벤져스를 처음 모이게 만든 적이었어요.", prev: false },
+    { from: "loki", to: "tva", type: "neutral", label: "붙잡힌 인연", explain: "TVA는 로키를 붙잡아 시간선의 비밀을 보여 준 조직이에요.", prev: true },
+    { from: "sam-wilson", to: "avengers", type: "team", label: "어벤져스 멤버", explain: "샘은 팔콘으로 어벤져스와 함께 싸운 동료예요.", prev: false },
+    { from: "sam-wilson", to: "bucky", type: "ally", label: "티격태격 단짝", explain: "서로 티격태격하지만 믿고 의지하는 친구 사이예요.", prev: false },
+    { from: "sam-wilson", to: "torres", type: "mentor", label: "팔콘 후계자", explain: "샘은 토레스에게 팔콘의 날개를 물려주고 이끌어 주는 선배예요.", prev: false },
+    { from: "sam-wilson", to: "us-agent", type: "rival", label: "방패 갈등", explain: "캡틴 아메리카의 방패를 두고 서로 맞섰던 사이예요.", prev: true },
+    { from: "sam-wilson", to: "ant-man", type: "ally", label: "시빌 워 동료", explain: "시빌 워에서 같은 편으로 싸운 동료예요.", prev: false },
+    { from: "bucky", to: "thunderbolts", type: "team", label: "팀 합류", explain: "버키는 썬더볼츠 쪽 사람들과 함께 움직이는 인물이에요.", prev: true },
+    { from: "bucky", to: "yelena", type: "ally", label: "비밀 요원 동료", explain: "둘 다 과거에 조종당한 경험이 있어 서로를 잘 이해해요.", prev: true },
+    { from: "bucky", to: "us-agent", type: "rival", label: "껄끄러운 사이", explain: "방패를 둘러싼 사건으로 서로 사이가 좋지 않았어요.", prev: true },
+    { from: "torres", to: "avengers", type: "team", label: "신입 영웅", explain: "토레스는 새 세대 어벤져스를 대표하는 젊은 영웅이에요.", prev: false },
+    { from: "yelena", to: "red-guardian", type: "family", label: "가짜 가족", explain: "임무를 위해 가족 행세를 했지만 지금은 진짜 가족처럼 지내요.", prev: false },
+    { from: "yelena", to: "thunderbolts", type: "team", label: "팀원", explain: "옐레나는 썬더볼츠의 중심이 되는 멤버예요.", prev: true },
+    { from: "red-guardian", to: "thunderbolts", type: "team", label: "팀원", explain: "썬더볼츠에서 힘 담당을 맡고 있어요.", prev: true },
+    { from: "us-agent", to: "thunderbolts", type: "team", label: "팀원", explain: "정부 임무를 위해 썬더볼츠에 소속된 인물이에요.", prev: true },
+    { from: "ghost", to: "thunderbolts", type: "team", label: "팀원", explain: "투명 능력으로 팀의 잠입 임무를 도와요.", prev: true },
+    { from: "ghost", to: "yelena", type: "ally", label: "임무 동료", explain: "썬더볼츠에서 함께 싸우며 가까워진 사이예요.", prev: true },
+    { from: "ghost", to: "ant-man", type: "rival", label: "과거 충돌", explain: "과거 앤트맨과 맞섰던 적이 있는 사이예요.", prev: true },
+    { from: "bob-sentry", to: "thunderbolts", type: "team", label: "팀원", explain: "썬더볼츠에서 중요한 일을 겪는 인물이에요.", prev: true },
+    { from: "bob-sentry", to: "yelena", type: "ally", label: "친구", explain: "옐레나와 서로 의지하게 된 친구 사이예요.", prev: true },
+    { from: "shuri", to: "wakanda", type: "team", label: "수호자", explain: "슈리는 와칸다의 천재 과학자이자 블랙 팬서로 나라를 지켜요.", prev: true },
+    { from: "shuri", to: "namor", type: "rival", label: "복수와 갈등", explain: "와칸다와 탈로칸이 부딪히는 과정에서 서로 맞서게 됐어요.", prev: true },
+    { from: "shuri", to: "mbaku", type: "ally", label: "와칸다 동료", explain: "와칸다를 함께 지키는 믿음직한 동료예요.", prev: false },
+    { from: "mbaku", to: "wakanda", type: "team", label: "자발리 부족장", explain: "와칸다의 한 부족을 이끄는 지도자예요.", prev: false },
+    { from: "namor", to: "talokan", type: "team", label: "왕", explain: "네이머는 탈로칸을 다스리는 왕이에요.", prev: false },
+    { from: "namor", to: "wakanda", type: "rival", label: "긴장 관계", explain: "비브라늄을 둘러싸고 와칸다와 긴장이 높았던 사이예요.", prev: true },
+    { from: "shang-chi", to: "avengers", type: "ally", label: "코믹스 어벤져스", explain: "코믹스에서 샹치는 어벤져스와 함께 활동한 적이 있어요.", prev: false },
+    { from: "ant-man", to: "avengers", type: "team", label: "어벤져스 멤버", explain: "스콧 랭은 어벤져스에서 싸운 영웅이에요.", prev: false },
+    { from: "avengers", to: "thunderbolts", type: "neutral", label: "다른 길", explain: "목적은 비슷하지만 방식이 다른 두 팀이에요.", prev: false },
+    { from: "avengers", to: "fantastic-four", type: "ally", label: "코믹스 동료 팀", explain: "코믹스에서 두 팀은 자주 힘을 합쳐요.", prev: false },
+    { from: "doom", to: "latveria", type: "team", label: "절대 군주", explain: "둠은 라트베리아를 직접 다스리는 군주예요.", prev: false },
+    { from: "doom", to: "reed", type: "rival", label: "코믹스 숙적", explain: "대학 시절부터 이어진 평생의 라이벌이에요.", prev: false },
+    { from: "doom", to: "fantastic-four", type: "rival", label: "최대의 적", explain: "코믹스에서 판타스틱 포의 가장 유명한 숙적이에요.", prev: false },
+    { from: "doom", to: "namor", type: "neutral", label: "동맹과 적대", explain: "코믹스에서 두 왕은 때론 손잡고 때론 맞서요.", prev: false },
+    { from: "doom", to: "avengers", type: "rival", label: "코믹스 적대", explain: "코믹스에서 어벤져스와도 여러 번 맞붙었어요.", prev: false },
+    { from: "doom", to: "magneto", type: "neutral", label: "강력한 군주", explain: "코믹스에서 둘 다 강한 지도자로서 서로를 경계해요.", prev: false },
+    { from: "reed", to: "sue", type: "family", label: "부부", explain: "리드와 수는 부부이자 팀의 중심이에요.", prev: false },
+    { from: "sue", to: "johnny", type: "family", label: "남매", explain: "수와 조니는 친남매예요.", prev: false },
+    { from: "reed", to: "ben", type: "ally", label: "오랜 친구", explain: "리드와 벤은 오랜 친구 사이로 늘 서로를 믿어요.", prev: false },
+    { from: "ben", to: "johnny", type: "team", label: "티격태격 콤비", explain: "장난치다 싸우지만 서로를 아끼는 팀원이에요.", prev: false },
+    { from: "reed", to: "fantastic-four", type: "team", label: "리더", explain: "리드는 팀을 이끄는 두뇌예요.", prev: false },
+    { from: "sue", to: "fantastic-four", type: "team", label: "팀원", explain: "보호막으로 팀을 지켜요.", prev: false },
+    { from: "johnny", to: "fantastic-four", type: "team", label: "팀원", explain: "불꽃으로 하늘을 나는 막내예요.", prev: false },
+    { from: "ben", to: "fantastic-four", type: "team", label: "팀원", explain: "든든한 괴력 담당이에요.", prev: false },
+    { from: "professor-x", to: "magneto", type: "rival", label: "친구이자 라이벌", explain: "한때 친구였지만 돌연변이를 대하는 생각이 달라 맞서게 된 사이예요.", prev: false },
+    { from: "professor-x", to: "cyclops", type: "mentor", label: "스승과 제자", explain: "엑스는 스콧을 가르쳐 엑스맨의 리더로 키웠어요.", prev: false },
+    { from: "professor-x", to: "beast", type: "mentor", label: "스승과 제자", explain: "엑스는 한 학교에서 비스트와 오랜 동료로 지냈어요.", prev: false },
+    { from: "professor-x", to: "x-men-team", type: "team", label: "창립자", explain: "엑스맨을 만든 사람이에요.", prev: false },
+    { from: "cyclops", to: "x-men-team", type: "team", label: "리더", explain: "현장에서 팀을 이끄는 리더예요.", prev: false },
+    { from: "cyclops", to: "beast", type: "team", label: "초창기 동료", explain: "엑스맨 시작부터 함께한 동료예요.", prev: false },
+    { from: "beast", to: "x-men-team", type: "team", label: "팀원", explain: "과학과 힘을 모두 갖춘 팀의 두뇌예요.", prev: false },
+    { from: "beast", to: "avengers", type: "ally", label: "코믹스 어벤져스", explain: "코믹스에서 비스트는 어벤져스에도 합류한 적이 있어요.", prev: false },
+    { from: "magneto", to: "mystique", type: "ally", label: "브라더후드 동료", explain: "코믹스에서 같은 돌연변이 조직에서 활동했어요.", prev: false },
+    { from: "mystique", to: "nightcrawler", type: "family", label: "모자 관계", explain: "코믹스에서 미스틱은 나이트크롤러의 어머니예요.", prev: false },
+    { from: "nightcrawler", to: "x-men-team", type: "team", label: "팀원", explain: "순간이동으로 팀을 도와요.", prev: false },
+    { from: "gambit", to: "x-men-team", type: "team", label: "팀원", explain: "카드 한 장으로 승부를 뒤집는 멤버예요.", prev: false },
+    { from: "magneto", to: "x-men-team", type: "neutral", label: "엇갈린 길", explain: "코믹스에서는 때론 적, 때론 아군이 돼요.", prev: false }
+  ],
+  presets: [
+    { name: "토르 가족 관계", desc: "토르와 로키, 그리고 어벤져스 이야기를 살펴봐요.", focus: ["thor", "loki", "avengers", "tva"] },
+    { name: "닥터 둠과 판타스틱 포", desc: "코믹스의 가장 유명한 숙적 관계예요.", focus: ["doom", "reed", "fantastic-four", "latveria"] },
+    { name: "썬더볼츠 팀", desc: "문제아들이 모인 팀의 구성원을 확인해요.", focus: ["thunderbolts", "yelena", "red-guardian", "us-agent", "ghost", "bob-sentry", "bucky"] },
+    { name: "캡틴 아메리카 계승", desc: "방패와 날개를 둘러싼 인연이에요.", focus: ["sam-wilson", "bucky", "torres", "us-agent"] },
+    { name: "와칸다와 탈로칸", desc: "두 왕국의 갈등과 지도자들을 살펴봐요.", focus: ["wakanda", "talokan", "shuri", "namor", "mbaku"] },
+    { name: "엑스맨 가족", desc: "스승, 제자, 라이벌, 가족을 한눈에 봐요.", focus: ["professor-x", "magneto", "cyclops", "beast", "mystique", "nightcrawler", "gambit", "x-men-team"] }
+  ]
+};
+
+window.DATA_CHECK = {
+  levels: [
+    { id: "must", label: "필수 시청", emoji: "🔥", desc: "이것만큼은 챙겨 보면 세계관이 확 이해돼요. 시간이 없다면 이 단계부터 도전!" },
+    { id: "rec", label: "추천", emoji: "⭐", desc: "알고 보면 훨씬 재밌어지는 작품들이에요. 필수를 마쳤다면 다음 목표로 좋아요." },
+    { id: "opt", label: "시간 되면", emoji: "🍿", desc: "여유가 있을 때 즐기는 보너스 스테이지예요. 안 봐도 관람에는 문제없어요." }
+  ],
+  items: [
+    { id: "c1", level: "must", title: "로키 시즌 1", type: "series", year: "2021", tags: ["e616"],
+      why: "시간 관리국(TVA)과 ‘변종’, ‘성스러운 타임라인’ 같은 멀티버스 핵심 용어가 처음 자리 잡은 작품이에요. 멀티버스 사가의 입문서 같은 존재예요.",
+      quick: "시간 흐름을 지키는 조직 TVA가 있고, 같은 인물의 다른 버전을 ‘변종’이라고 부른다는 것만 기억해요.", prev: true },
+    { id: "c2", level: "must", title: "닥터 스트레인지: 대혼돈의 멀티버스", type: "movie", year: "2022", tags: ["e616"],
+      why: "서로 다른 우주를 오가는 규칙과 ‘같은 인물의 다른 버전’ 개념을 영화로 가장 쉽게 보여줘요. 아메리카 차베스 같은 멀티버스 여행자도 여기서 만나요.",
+      quick: "우주는 여러 개이고, 다른 우주에는 나와 닮은 다른 버전의 사람이 살고 있어요.", prev: true },
+    { id: "c3", level: "must", title: "어벤져스: 엔드게임", type: "movie", year: "2019", tags: ["e616"],
+      why: "인피니티 사가를 마무리한 영화로, 이후 마블 세계관의 출발점이에요. 시간 여행 규칙이 어떻게 설명되는지 알아 두면 멀티버스 이야기가 쉬워져요.",
+      quick: "6개의 인피니티 스톤을 둘러싼 10년 넘는 이야기의 대단원이고, 이후 멀티버스 사가가 시작돼요.", prev: true },
+    { id: "c4", level: "must", title: "판타스틱 4: 새로운 출발", type: "movie", year: "2025", tags: ["e828", "doom"],
+      why: "‘지구-828’이라는 레트로 퓨처 분위기의 우주와 판타스틱 4 팀을 소개하는 영화예요. 코믹스에서 판타스틱 4와 닥터 둠은 오랜 인연으로 유명해요.",
+      quick: "리드·수·조니·벤, 네 명의 ‘슈퍼 가족’이 지구-828에서 활약하는 영화예요.", prev: true },
+    { id: "c5", level: "rec", title: "로키 시즌 2", type: "series", year: "2023", tags: ["e616"],
+      why: "시즌 1에서 시작된 시간과 멀티버스 이야기를 더 깊게 보여줘요. ‘시간이 흐르는 방식’이라는 큰 주제를 이해하는 데 도움이 돼요.",
+      quick: "TVA와 시간의 구조가 더 자세히 나오는 시즌이라고만 알아 둬요.", prev: true },
+    { id: "c6", level: "rec", title: "스파이더맨: 노 웨이 홈", type: "movie", year: "2021", tags: ["e616"],
+      why: "마법 때문에 서로 다른 세계의 인물들이 한자리에 모이는 영화예요. 멀티버스가 실제로 열렸다는 걸 느낄 수 있는 대표작이에요.",
+      quick: "마법이 꼬이면서 다른 세계의 인물들이 넘어오기 시작한 영화예요.", prev: true },
+    { id: "c7", level: "rec", title: "썬더볼츠*", type: "movie", year: "2025", tags: ["e616"],
+      why: "악당·안티히어로 느낌의 인물들이 한 팀으로 묶이는 작품이에요. 최근 MCU 분위기와 새 캐릭터들을 파악하기 좋아요.",
+      quick: "정통 영웅과는 조금 다른, 사연 많은 인물들이 팀을 이루는 영화예요.", prev: true },
+    { id: "c8", level: "rec", title: "데드풀과 울버린", type: "movie", year: "2024", tags: ["e616", "xmen"],
+      why: "TVA가 등장하고 엑스맨 계열 인기 캐릭터가 MCU 쪽으로 들어온 영화예요. 엑스맨과 MCU가 어떻게 이어지는지 감을 잡을 수 있어요.",
+      quick: "엑스맨 쪽 캐릭터 데드풀과 울버린이 MCU와 만난 첫 대형 작품이에요.", prev: true },
+    { id: "c9", level: "rec", title: "엑스맨 ’97", type: "series", year: "2024", tags: ["xmen"],
+      why: "90년대 인기 애니메이션 엑스맨의 이어지는 이야기로, 엑스맨 팀원과 돌연변이 세계관을 입문하기에 좋아요. 돌연변이를 둘러싼 사회적 갈등도 맛볼 수 있어요.",
+      quick: "프로페서 X가 이끄는 엑스맨 팀과 돌연변이 차별 문제가 핵심이에요.", prev: true },
+    { id: "c10", level: "rec", title: "블랙 팬서: 와칸다 포에버", type: "movie", year: "2022", tags: ["e616"],
+      why: "비브라늄의 나라 와칸다와 바닷속 문명 탈로칸이 등장해요. 새로운 세력들이 어떻게 세계 질서에 끼어드는지 보여줘요.",
+      quick: "와칸다 외에도 지구에는 숨겨진 강한 문명이 있다는 점만 알아 둬요.", prev: true },
+    { id: "c11", level: "rec", title: "앤트맨과 와스프: 퀀텀매니아", type: "movie", year: "2023", tags: ["e616"],
+      why: "양자 영역이라는 미지의 세계와 멀티버스 사가의 거대 악역 ‘정복자 캉’이 등장하는 영화예요. 사가의 분위기를 잡아 주는 작품이에요.",
+      quick: "양자 영역이라는 아주 작은 세계와 ‘정복자 캉’이라는 악역을 소개하는 영화예요.", prev: true },
+    { id: "c12", level: "opt", title: "완다비전", type: "series", year: "2021", tags: ["e616"],
+      why: "시트콤 같은 연출로 현실이 흔들리는 신선한 시리즈예요. 완다의 마법 능력과 주요 감정선을 이해하는 데 도움이 돼요.",
+      quick: "완다 막시모프의 힘이 얼마나 강력한지 보여주는 시리즈라고 알아 둬요.", prev: true },
+    { id: "c13", level: "opt", title: "캡틴 아메리카: 브레이브 뉴 월드", type: "movie", year: "2025", tags: ["e616"],
+      why: "샘 윌슨이 캡틴 아메리카로서 홀로서기하는 이야기예요. 방패의 계승과 새 세대 영웅의 모습을 볼 수 있어요.",
+      quick: "스티브 로저스의 뒤를 이은 캡틴 아메리카, 샘 윌슨의 첫 솔로 영화예요.", prev: true },
+    { id: "c14", level: "opt", title: "팔콘과 윈터 솔져", type: "series", year: "2021", tags: ["e616"],
+      why: "샘 윌슨과 버키 반스가 방패의 의미를 고민하는 시리즈예요. 캡틴 아메리카 계보를 이해하고 싶을 때 좋아요.",
+      quick: "샘과 버키가 방패의 의미를 찾아가는 이야기예요.", prev: true },
+    { id: "c15", level: "opt", title: "엑스맨: 데이즈 오브 퓨처 패스트", type: "movie", year: "2014", tags: ["xmen"],
+      why: "서로 다른 시간대를 오가는 엑스맨 영화예요. 엑스맨 팀원들의 관계와 돌연변이 세계관을 한 번에 훑어보기 좋아요.",
+      quick: "프로페서 X와 매그니토, 울버린 등 엑스맨 핵심 인물들이 총출동하는 시간 여행 영화예요.", prev: true }
+  ],
+  prep: [
+    { id: "p1", text: "관람 전까지 SNS·커뮤니티의 검색어, 해시태그, 후기 미리보기를 잠시 피해요. 스포일러는 생각보다 가까이 있어요." },
+    { id: "p2", text: "예매할 때 상영 포맷(일반·IMAX·4DX 등)을 미리 정하고, 좋아하는 좌석을 일찍 잡아 둬요." },
+    { id: "p3", text: "상영 전에 화장실을 다녀오고 물이나 간식은 소리 안 나는 걸로 준비해요." },
+    { id: "p4", text: "엔딩 크레딧에 추가 영상이 있을 수도 있으니, 끝까지 앉아 있어 보는 걸 시도해 봐요. 있는지는 직접 확인해 봐야 알아요." },
+    { id: "p5", text: "함께 볼 친구와 ‘관람 후 스포일러 이야기는 극장을 나온 뒤에’ 약속해요." },
+    { id: "p6", text: "이 도감의 ‘핵심 세계관’ 탭을 한 번 훑고, 용어집에서 모르는 단어를 찾아봐요." },
+    { id: "p7", text: "퀴즈를 풀어 내 칭호를 확인해 보고, 헷갈린 문제는 해설을 다시 읽어요." },
+    { id: "p8", text: "관람 후 감상을 나누고 싶다면 스포일러 주의 문구를 꼭 붙이는 매너를 지켜요." }
+  ],
+  glossary: [
+    { term: "멀티버스", cat: "멀티버스", easy: "우주가 하나가 아니라 여러 개 있다는 개념이에요. 각 우주는 서로 조금씩 다르게 흘러가요." },
+    { term: "유니버스(우주)", cat: "멀티버스", easy: "멀티버스 속의 하나하나의 세계를 부르는 말이에요. 우주마다 번호가 붙기도 해요." },
+    { term: "변종(Variant)", cat: "멀티버스", easy: "다른 우주나 다른 시간 흐름에 사는 ‘같은 인물의 다른 버전’을 말해요." },
+    { term: "지구-616", cat: "장소", easy: "마블 코믹스에서 메인 세계로 쓰는 번호예요. 이 도감에서는 어벤져스 등 주요 무대를 가리켜요." },
+    { term: "지구-828", cat: "장소", easy: "판타스틱 4: 새로운 출발의 배경이 되는 우주예요. 레트로 퓨처 분위기가 특징이에요." },
+    { term: "성스러운 타임라인", cat: "멀티버스", easy: "TVA가 지키려 했던 ‘정해진 시간 흐름’을 뜻하는 말이에요." },
+    { term: "TVA(시간 변동 관리국)", cat: "세력", easy: "시간의 흐름을 관리하고 감시하는 조직이에요. 정해진 흐름에서 벗어나는 일을 단속해요." },
+    { term: "인피니티 스톤", cat: "기타", easy: "우주의 힘을 담은 여섯 개의 돌이에요. 인피니티 사가의 핵심 아이템이에요." },
+    { term: "인피니티 사가", cat: "기타", easy: "MCU 초반부터 엔드게임까지 이어진 큰 이야기 묶음을 말해요." },
+    { term: "멀티버스 사가", cat: "기타", easy: "엔드게임 이후부터 이어지는 MCU의 새로운 큰 이야기 묶음이에요." },
+    { term: "MCU", cat: "기타", easy: "마블 시네마틱 유니버스의 약자로, 마블 영화와 드라마가 한 세계로 이어진 것을 말해요." },
+    { term: "닥터 둠", cat: "인물", easy: "코믹스에서 판타스틱 4의 숙적으로 유명한 인물이에요. 과학과 마법을 모두 다룬다고 알려져 있어요." },
+    { term: "빅터 폰 둠", cat: "인물", easy: "닥터 둠의 본명이에요. 코믹스 설정에서 나온 이름이에요." },
+    { term: "라트베리아", cat: "장소", easy: "코믹스에서 닥터 둠이 다스리는 작은 나라예요. 가상의 국가예요." },
+    { term: "판타스틱 4", cat: "세력", easy: "리드 리처즈, 수 스톰, 조니 스톰, 벤 그림으로 이루어진 ‘슈퍼 가족’ 팀이에요." },
+    { term: "어벤져스", cat: "세력", easy: "지구를 지키기 위해 모인 슈퍼히어로 팀이에요." },
+    { term: "엑스맨", cat: "세력", easy: "돌연변이(뮤턴트)들이 모인 팀이에요. 찰스 자비에가 이끄는 것으로 유명해요." },
+    { term: "뮤턴트(돌연변이)", cat: "인물", easy: "타고난 유전자 덕분에 특별한 능력을 가진 사람들을 말해요." },
+    { term: "프로페서 X", cat: "인물", easy: "엑스맨을 이끄는 스승 찰스 자비에의 별명이에요. 강력한 정신 능력으로 유명해요." },
+    { term: "매그니토", cat: "인물", easy: "자기장을 다루는 능력으로 유명한 뮤턴트예요. 코믹스에서 프로페서 X와 오랜 라이벌이에요." },
+    { term: "울버린", cat: "인물", easy: "빠른 회복력과 손등의 발톱으로 유명한 엑스맨 멤버예요." },
+    { term: "아다만티움", cat: "기타", easy: "코믹스에 나오는 아주 단단한 가상의 금속이에요. 울버린의 뼈대와 관련 있어요." },
+    { term: "비브라늄", cat: "기타", easy: "와칸다에서 나는 특별한 금속이에요. 진동을 흡수하는 성질이 있어요." },
+    { term: "와칸다", cat: "장소", easy: "비브라늄으로 발전한 아프리카의 가상 국가예요. 블랙 팬서의 고향이에요." },
+    { term: "정복자 캉", cat: "인물", easy: "멀티버스 사가 초반에 소개된 시간과 관련된 악역이에요." },
+    { term: "갤럭투스", cat: "인물", easy: "코믹스에서 행성을 삼키는 존재로 유명해요. 판타스틱 4 이야기에서 중요하게 다뤄져 왔어요." },
+    { term: "쿠키 영상", cat: "기타", easy: "엔딩 크레딧 중이나 뒤에 나오는 추가 영상이에요. 작품마다 있기도, 없기도 해요." },
+    { term: "스포일러", cat: "기타", easy: "작품의 중요한 내용을 미리 알려 버리는 것을 말해요. 이 도감은 본편 내용을 담지 않아요." }
+  ],
+  quiz: [
+    { q: "마블 영화 속에서 ‘다른 우주에 사는 같은 인물의 다른 버전’을 부르는 말은?", options: ["변종(Variant)", "복제인간", "그림자", "대리인"], answer: 0, explain: "‘변종(Variant)’은 다른 시간 흐름이나 우주에 사는 같은 인물의 다른 버전을 뜻하는 용어예요.", level: "easy" },
+    { q: "엔드게임까지 이어진 MCU의 큰 이야기 묶음은 무엇일까요?", options: ["멀티버스 사가", "인피니티 사가", "코스믹 사가", "타임 사가"], answer: 1, explain: "초창기부터 엔드게임까지가 인피니티 사가이고, 그 이후가 멀티버스 사가예요.", level: "easy" },
+    { q: "인피니티 스톤은 모두 몇 개일까요?", options: ["4개", "5개", "6개", "7개"], answer: 2, explain: "인피니티 스톤은 여섯 개예요.", level: "easy" },
+    { q: "코믹스에서 판타스틱 4의 숙적으로 유명한 인물은?", options: ["닥터 둠", "레드 스컬", "울트론", "킬몽거"], answer: 0, explain: "닥터 둠은 코믹스에서 판타스틱 4의 대표적인 숙적으로 알려져 있어요.", level: "easy" },
+    { q: "‘판타스틱 4: 새로운 출발’의 무대로 소개된 우주는?", options: ["지구-616", "지구-199999", "지구-828", "지구-10005"], answer: 2, explain: "판타스틱 4: 새로운 출발은 지구-828을 배경으로 해요.", level: "normal" },
+    { q: "판타스틱 4의 멤버가 아닌 사람은?", options: ["리드 리처즈", "수 스톰", "벤 그림", "스콧 랭"], answer: 3, explain: "스콧 랭은 앤트맨이에요. 판타스틱 4는 리드, 수, 조니, 벤이에요.", level: "easy" },
+    { q: "엑스맨을 이끄는 스승 찰스 자비에의 별명은?", options: ["프로페서 X", "닥터 X", "마스터 X", "캡틴 X"], answer: 0, explain: "찰스 자비에는 프로페서 X로 불리는 엑스맨의 리더예요.", level: "easy" },
+    { q: "코믹스에서 울버린의 뼈대와 연관된 금속은?", options: ["비브라늄", "아다만티움", "우루", "티타늄"], answer: 1, explain: "울버린의 뼈대는 아다만티움으로 유명해요.", level: "normal" },
+    { q: "블랙 팬서의 고향 와칸다가 가진 특별한 금속은?", options: ["비브라늄", "아다만티움", "카본", "미스릴"], answer: 0, explain: "와칸다는 비브라늄의 나라로 알려져 있어요.", level: "easy" },
+    { q: "어벤져스: 둠스데이를 연출한 감독은?", options: ["제임스 건", "루소 형제", "크리스 맥케나", "타이카 와이티티"], answer: 1, explain: "어벤져스: 둠스데이의 연출은 루소 형제가 맡는다고 사전에 공개됐어요.", level: "normal" },
+    { q: "TVA는 무엇의 약자로 소개될까요?", options: ["시간 변동 관리국", "우주 방위대", "특수 요원 협회", "차원 교통국"], answer: 0, explain: "TVA는 시간의 흐름을 관리하는 시간 변동 관리국이에요.", level: "normal" },
+    { q: "데드풀의 본명은 무엇일까요?", options: ["웨이드 윌슨", "피터 파커", "스티브 로저스", "브루스 배너"], answer: 0, explain: "데드풀의 본명은 웨이드 윌슨이에요.", level: "easy" },
+    { q: "코믹스에서 닥터 둠이 다스리는 나라로 등장하는 곳은?", options: ["와칸다", "라트베리아", "소코비아", "아스가르드"], answer: 1, explain: "닥터 둠은 코믹스에서 라트베리아의 지배자로 등장해요.", level: "normal" },
+    { q: "코믹스에서 행성을 삼키는 존재로 유명한 인물은?", options: ["갤럭투스", "타노스", "헬라", "모르도"], answer: 0, explain: "갤럭투스는 행성을 삼키는 거대한 존재로 유명해요.", level: "hard" },
+    { q: "엔딩 크레딧 중이나 이후에 나오는 추가 영상을 부르는 말은?", options: ["쿠키 영상", "프리퀄", "트레일러", "메이킹"], answer: 0, explain: "‘쿠키 영상’은 엔딩 크레딧 중이나 뒤에 나오는 추가 영상이에요.", level: "easy" },
+    { q: "엑스맨과 MCU가 만난 영화로 알려진 작품은?", options: ["데드풀과 울버린", "블랙 위도우", "이터널스", "샹치"], answer: 0, explain: "데드풀과 울버린은 엑스맨 계열 캐릭터가 MCU와 만난 영화예요.", level: "normal" }
+  ],
+  ranks: [
+    { min: 0, title: "훈련생", msg: "아직 방패도 못 들었지만 걱정 마요. 용어집부터 천천히 읽으면 금방 늘어요!" },
+    { min: 4, title: "신입 요원", msg: "쉴드 신입 요원 합격! 기본기는 갖췄으니 체크리스트의 필수 작품부터 도전해요." },
+    { min: 8, title: "어벤져스 멤버", msg: "이제 팀의 일원이에요. 이 정도면 관람 전 예습은 꽤 든든해요." },
+    { min: 11, title: "멀티버스 탐험가", msg: "여러 우주를 넘나들 준비 완료! 변종 정도는 가볍게 구분하는 수준이에요." },
+    { min: 14, title: "닥터 스트레인지급 마스터", msg: "시간과 우주를 꿰뚫는 눈을 가졌어요. 이제 극장에 가기만 하면 돼요!" }
+  ]
+};
+
+</script>
+<script>
+const L=window.DATA_LORE,CH=window.DATA_CHARS,RL=window.DATA_REL,CK=window.DATA_CHECK;
+const UC={doom:'#10b981',e616:'#3b82f6',e828:'#f59e0b',xmen:'#a855f7',faction:'#e5e7eb'};
+const UN={doom:'닥터 둠',e616:'지구-616',e828:'지구-828',xmen:'엑스맨',faction:'세력/장소'};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sp=(t,prev)=>prev?`<span class="sp"><span class="sptag">이전작 스포</span>${esc(t)}</span>`:esc(t);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+document.addEventListener('click',e=>{const s=e.target.closest('.sp');if(s&&document.body.classList.contains('guard')&&!s.classList.contains('open')){s.classList.add('open');e.stopPropagation();e.preventDefault()}},true);
+$('#guardBtn').onclick=e=>{e.target.classList.toggle('on');document.body.classList.toggle('guard');$$('.sp.open').forEach(x=>x.classList.remove('open'))};
+
+/* ---------- tabs ---------- */
+const TABS=[['home','🏠 홈','#e62429'],['world','🌌 핵심 세계관','#10b981'],['rel','🕸️ 관계도','#3b82f6'],['chars','📖 캐릭터 도감','#f59e0b'],['check','✅ 관람 전 체크리스트','#a855f7'],['quiz','🧠 용어·퀴즈','#e62429']];
+$('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" style="--c:${t[2]}">${t[1]}</button>`).join('');
+function go(t){if(!TABS.find(x=>x[0]===t))t='home';$$('.tab').forEach(x=>x.classList.toggle('act',x.id==='t-'+t));$$('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.t===t));
+ if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);window.scrollTo({top:0});if(t==='rel')startGraph()}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+
+/* ---------- HOME ---------- */
+function renderHome(){const m=L.movie;
+$('#t-home').innerHTML=`
+<div class="hero"><div class="kick">MARVEL CINEMATIC UNIVERSE · 관람 전 필독 도감</div>
+<h1>AVENGERS<br><em>DOOMSDAY</em></h1>
+<p>${esc(m.logline)}<br>영화관 가기 전에 꼭 알아야 할 배경지식만 쏙쏙! 게임 도감처럼 눌러보고, 연결해 보고, 퀴즈로 확인해요.</p>
+<button class="cta" onclick="go('world')"><span>도감 탐험 시작 ▶</span></button></div>
+<div class="card promise" style="margin-bottom:20px"><b>🛡️ 스포일러 ZERO 약속</b><br>이 도감에는 영화 본편의 줄거리·반전·결말·누가 살고 죽는지가 <b>전혀</b> 없어요. 공식 사전 공개 정보, 이전 작품, 원작 코믹스 설정만 담았어요. 이전 작품의 반전이 걸린 내용은 <span class="sp" style="display:inline"><span class="sptag">이전작 스포</span>이렇게 가려 두었으니</span> 필요할 때 눌러서 보세요(우측 상단 스위치로 끌 수 있어요).</div>
+<h2 class="sec">영화 한눈에 보기</h2><p class="sub">공식 발표 기준의 기본 정보예요.</p>
+<div class="facts" style="margin-bottom:26px">${m.facts.map(f=>`<div class="fact"><b>${esc(f.k)}</b>${esc(f.v)}</div>`).join('')}</div>
+<h2 class="sec">4개의 우주 포인트</h2><p class="sub">카드를 누르면 자세한 설명으로 이동해요.</p>
+<div class="grid g4" style="margin-bottom:26px">${L.universes.map(u=>`<div class="card ucard" style="--c:${u.color}" onclick="openWorld('${u.id}')"><div class="em">${u.emoji}</div><h3>${esc(u.name)}</h3><small>${esc(u.nick)}</small><p style="margin-top:8px;font-size:14px">${esc(u.oneLine)}</p></div>`).join('')}</div>
+<h2 class="sec">도감 현황</h2><div class="grid g4">
+<div class="card"><b style="font-size:30px;color:var(--doom)">${CH.length}</b><br>수집 가능한 캐릭터</div>
+<div class="card"><b style="font-size:30px;color:var(--e616)">${RL.edges.length}</b><br>관계도 연결선</div>
+<div class="card"><b style="font-size:30px;color:var(--e828)">${CK.glossary.length}</b><br>용어 사전</div>
+<div class="card"><b style="font-size:30px;color:var(--xmen)" id="hp">0%</b><br>체크리스트 달성률</div></div>`}
+
+/* ---------- WORLD ---------- */
+let curU=L.universes[0].id,tlF='all';
+function openWorld(id){curU=id;renderWorld();go('world')}
+function renderWorld(){const u=L.universes.find(x=>x.id===curU);
+$('#t-world').innerHTML=`<h2 class="sec">핵심 세계관</h2><p class="sub">우주를 고르고, 카드를 뒤집고, 타임라인을 눌러 보세요.</p>
+<div class="row">${L.universes.map(x=>`<button class="pill ${x.id===curU?'act':''}" style="--c:${x.color}" data-u="${x.id}">${x.emoji} ${esc(x.name)}</button>`).join('')}</div>
+<div class="card udetail" style="--c:${u.color}"><div style="font-size:42px">${u.emoji}</div><h3>${esc(u.name)} <small style="font-size:14px;color:var(--mu)">${esc(u.nick)}</small></h3>
+<p style="margin:8px 0">${esc(u.easy)}</p><div>${u.traits.map(t=>`<span class="chip" style="color:${u.color}">#${esc(t)}</span>`).join('')}</div>
+<h4 style="margin-top:12px">꼭 알아야 할 점</h4><ul>${u.mustKnow.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h4 style="margin-top:12px">관련 작품</h4><div>${u.sources.map(s=>`<span class="chip">${s.type==='movie'?'🎬':s.type==='series'?'📺':'📚'} ${s.prev?'<span class="sp">':'<span>'}${esc(s.title)}</span></span>`).join('')}</div></div>
+<h2 class="sec">알아두면 쉬워지는 개념</h2><p class="sub">카드를 눌러 뒤집어 보세요.</p>
+<div class="grid g3" style="margin-bottom:28px">${L.concepts.map(c=>`<div class="cflip"><div><div class="f"><div class="ic">${c.icon}</div><b>${esc(c.title)}</b><small>${esc(c.easy)}</small><small style="color:var(--doom)">눌러서 뒤집기 ↻</small></div>
+<div class="b"><p><b>${esc(c.title)}</b></p><p>${sp(c.detail,c.prev)}</p><p class="an">💡 ${esc(c.analogy)}</p></div></div></div>`).join('')}</div>
+<h2 class="sec">멀티버스 사가 타임라인</h2><p class="sub">이전 작품에서 이미 일어난 일만 정리했어요. 우주별로 필터해 보세요.</p>
+<div class="row"><button class="pill ${tlF==='all'?'act':''}" data-f="all" style="--c:#fff">전체</button>${L.universes.map(x=>`<button class="pill ${tlF===x.id?'act':''}" style="--c:${x.color}" data-f="${x.id}">${esc(x.name)}</button>`).join('')}</div>
+<div class="tl">${[...L.timeline].sort((a,b)=>a.order-b.order).map(t=>`<div class="tli ${tlF!=='all'&&t.universe!==tlF?'dim':''}" style="--c:${UC[t.universe]||'#fff'}"><div class="era">${esc(t.era)} · ${esc(UN[t.universe]||'')}</div><div class="box"><b>${esc(t.title)}</b> <span class="chip">${esc(t.from)}</span><div class="tx">${sp(t.text,t.prev)}</div></div></div>`).join('')}</div>`}
+$('#t-world').addEventListener('click',e=>{
+ const u=e.target.closest('[data-u]');if(u){curU=u.dataset.u;renderWorld();return}
+ const f=e.target.closest('[data-f]');if(f){tlF=f.dataset.f;renderWorld();return}
+ if(e.target.closest('.sp'))return;
+ const c=e.target.closest('.cflip');if(c){c.classList.toggle('flip');return}
+ const t=e.target.closest('.tli');if(t)t.classList.toggle('open')});
+
+/* ---------- GRAPH ---------- */
+const ET={family:['가족','#f472b6'],ally:['동료','#34d399'],rival:['라이벌','#ef4444'],mentor:['스승·제자','#fbbf24'],team:['팀','#60a5fa'],neutral:['기타','#94a3b8']};
+let G=null,gSel=null,gOff=new Set(),gGroup='all';
+function buildGraph(){
+ const ids=new Set(CH.map(c=>c.id));
+ const nodes=RL.nodes.filter(n=>n.type!=='char'||ids.has(n.id)).map((n,i)=>({...n,x:450+Math.cos(i)*200+Math.random()*30,y:310+Math.sin(i*1.7)*150+Math.random()*30,vx:0,vy:0}));
+ const map=Object.fromEntries(nodes.map(n=>[n.id,n]));
+ const edges=RL.edges.filter(e=>map[e.from]&&map[e.to]).map(e=>({...e,a:map[e.from],b:map[e.to]}));
+ G={nodes,edges,map,alpha:1,drag:null}}
+const ANCH={doom:[450,310],e616:[270,230],e828:[640,170],xmen:[650,450],faction:[450,310]};
+function tick(){
+ if(!G)return;const {nodes,edges}=G,a=G.alpha;
+ if(a>0.01||G.drag){
+ for(const n of nodes){const t=ANCH[n.group]||[450,310];n.vx+=(t[0]-n.x)*0.0016;n.vy+=(t[1]-n.y)*0.0016;n.vx+=(450-n.x)*0.0006;n.vy+=(310-n.y)*0.0006}
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const p=nodes[i],q=nodes[j];let dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy||1;if(d<40000){const f=2600/d,r=Math.sqrt(d);dx/=r;dy/=r;p.vx+=dx*f;p.vy+=dy*f;q.vx-=dx*f;q.vy-=dy*f}}
+ for(const e of edges){const dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-120)*0.012;const fx=dx/d*f,fy=dy/d*f;e.a.vx+=fx;e.a.vy+=fy;e.b.vx-=fx;e.b.vy-=fy}
+ for(const n of nodes){if(G.drag===n){n.vx=n.vy=0;continue}n.vx*=0.8;n.vy*=0.8;n.x=Math.max(30,Math.min(870,n.x+n.vx));n.y=Math.max(25,Math.min(595,n.y+n.vy))}
+ G.alpha*=0.992}
+ draw();requestAnimationFrame(tick)}
+function neigh(id){const s=new Set([id]);G.edges.forEach(e=>{if(e.from===id)s.add(e.to);if(e.to===id)s.add(e.from)});return s}
+function vis(e){return !gOff.has(e.type)}
+function draw(){
+ const sel=gSel,N=sel?neigh(sel):null;
+ G.edges.forEach((e,i)=>{const el=G.eEls[i];el.setAttribute('x1',e.a.x);el.setAttribute('y1',e.a.y);el.setAttribute('x2',e.b.x);el.setAttribute('y2',e.b.y);
+  const on=vis(e)&&(gGroup==='all'||e.a.group===gGroup||e.b.group===gGroup);
+  el.style.display=on?'':'none';el.classList.toggle('fade',!!sel&&!(e.from===sel||e.to===sel));el.setAttribute('stroke-width',sel&&(e.from===sel||e.to===sel)?3.5:1.6)});
+ G.nodes.forEach((n,i)=>{const el=G.nEls[i];el.setAttribute('transform',`translate(${n.x},${n.y})`);el.classList.toggle('fade',(!!sel&&!N.has(n.id))||(gGroup!=='all'&&n.group!==gGroup&&!(sel&&N.has(n.id))))})}
+function mountGraph(){
+ const svg=$('#gsvg');svg.innerHTML='';const ns='http://www.w3.org/2000/svg';
+ const mk=(t,at,p)=>{const e=document.createElementNS(ns,t);for(const k in at)e.setAttribute(k,at[k]);(p||svg).appendChild(e);return e};
+ G.eEls=G.edges.map(e=>mk('line',{stroke:ET[e.type]?.[1]||'#94a3b8','stroke-width':1.6,class:'edge','stroke-linecap':'round',opacity:.85}));
+ G.nEls=G.nodes.map(n=>{const g=mk('g',{class:'node'});const c=UC[n.group]||'#fff';const fac=n.type==='faction';
+  if(fac)mk('rect',{x:-17,y:-17,width:34,height:34,rx:8,fill:'#0b0b12',stroke:c,'stroke-width':2.5},g);else mk('circle',{r:19,fill:'#0b0b12',stroke:c,'stroke-width':3},g);
+  const t=mk('text',{'text-anchor':'middle',y:6,style:'font-size:18px;stroke:none'},g);t.textContent=n.emoji||'⭐';
+  const l=mk('text',{'text-anchor':'middle',y:36},g);l.textContent=n.label;
+  g.addEventListener('pointerdown',ev=>{ev.preventDefault();G.drag=n;g.setPointerCapture(ev.pointerId);G.moved=false;G.alpha=.6;selNode(n.id)});
+  g.addEventListener('pointermove',ev=>{if(G.drag!==n)return;const p=pt(ev);n.x=p.x;n.y=p.y;G.alpha=.4});
+  g.addEventListener('pointerup',()=>{G.drag=null});return g});
+ svg.addEventListener('click',e=>{if(e.target===svg)selNode(null)})}
+function pt(ev){const s=$('#gsvg'),p=s.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(s.getScreenCTM().inverse());return{x:q.x,y:q.y}}
+function selNode(id){gSel=id;const box=$('#gside');if(!id){box.innerHTML='<b>👆 노드를 눌러 보세요</b><p class="sub" style="margin-top:6px">누르면 그 인물과 연결된 관계만 밝게 보여요. 노드는 끌어서 옮길 수도 있어요.</p>';return}
+ const n=G.map[id],c=UC[n.group]||'#fff',ch=CH.find(x=>x.id===id);
+ const rels=G.edges.filter(e=>e.from===id||e.to===id);
+ box.innerHTML=`<div style="font-size:34px">${n.emoji||''}</div><h3 style="color:${c}">${esc(n.label)}</h3><span class="chip">${esc(UN[n.group]||'')}</span><p style="margin:6px 0 10px;font-size:14px">${esc(n.desc)}</p>
+ ${ch?`<button class="btn alt" onclick="openChar('${id}')">📖 도감에서 보기</button>`:''}<h4 style="margin:12px 0 6px">연결된 관계 ${rels.length}개</h4>
+ ${rels.map(e=>{const o=e.from===id?e.b:e.a;return `<div class="rel" style="--c:${ET[e.type]?.[1]||'#999'}" data-go="${o.id}"><b>${o.emoji||''} ${esc(o.label)}</b> · <span style="color:${ET[e.type]?.[1]}">${esc(e.label)}</span><div style="color:var(--mu);margin-top:2px">${sp(e.explain,e.prev)}</div></div>`}).join('')}`;
+ draw()}
+function renderRel(){
+ $('#t-rel').innerHTML=`<h2 class="sec">인터랙티브 관계도</h2><p class="sub">노드를 누르면 관계가 밝아지고, 끌어서 움직일 수 있어요. 아래 버튼으로 우주·관계 종류를 골라 보세요.</p>
+ <div class="row"><button class="pill act" data-g="all" style="--c:#fff">전체</button>${RL.groups.map(g=>`<button class="pill" data-g="${g.id}" style="--c:${g.color}">${esc(g.name)}</button>`).join('')}</div>
+ <div class="row legend">${Object.entries(ET).map(([k,v])=>`<span data-e="${k}"><i style="background:${v[1]}"></i>${v[0]}</span>`).join('')}</div>
+ <div class="row"><b style="font-size:13px">추천 탐색:</b>${RL.presets.map((p,i)=>`<button class="pill" data-p="${i}" style="--c:var(--e828)" title="${esc(p.desc)}">${esc(p.name)}</button>`).join('')}<input id="gq" placeholder="🔍 이름 검색" style="width:150px"></div>
+ <div class="gwrap"><svg id="gsvg" viewBox="0 0 900 620"></svg><div class="card" id="gside" style="max-height:620px;overflow:auto"></div></div>`;
+ buildGraph();mountGraph();selNode(null)}
+$('#t-rel').addEventListener('click',e=>{
+ const g=e.target.closest('[data-g]');if(g){gGroup=g.dataset.g;$$('[data-g]').forEach(x=>x.classList.toggle('act',x===g));draw();return}
+ const l=e.target.closest('[data-e]');if(l){const k=l.dataset.e;gOff.has(k)?gOff.delete(k):gOff.add(k);l.classList.toggle('off');draw();return}
+ const p=e.target.closest('[data-p]');if(p){const pr=RL.presets[+p.dataset.p];const f=pr.focus.find(x=>G.map[x]);if(f)selNode(f);return}
+ const r=e.target.closest('[data-go]');if(r&&!e.target.closest('.sp'))selNode(r.dataset.go)});
+$('#t-rel').addEventListener('input',e=>{if(e.target.id==='gq'){const q=e.target.value.trim();const n=q&&G.nodes.find(x=>x.label.includes(q)||x.id.includes(q.toLowerCase()));if(n){selNode(n.id)}}});
+let started=false;function startGraph(){if(!started){started=true;requestAnimationFrame(tick)}G.alpha=1}
+
+/* ---------- CHARS ---------- */
+const SK=[['str','힘'],['spd','속도'],['int','지능'],['dur','내구'],['cmb','전투'],['spc','특수']];
+let cf={u:'all',r:'all',q:'',s:'rar'},cmp=[];
+function radar(list,size=230){const R=size/2-34,cx=size/2,cy=size/2;const pts=(s)=>SK.map((k,i)=>{const a=-Math.PI/2+i*Math.PI/3,v=(s[k[0]]||0)/10*R;return[cx+Math.cos(a)*v,cy+Math.sin(a)*v]});
+ let g='';[.25,.5,.75,1].forEach(f=>g+=`<polygon points="${SK.map((_,i)=>{const a=-Math.PI/2+i*Math.PI/3;return(cx+Math.cos(a)*R*f)+','+(cy+Math.sin(a)*R*f)}).join(' ')}" fill="none" stroke="#333"/>`);
+ SK.forEach((k,i)=>{const a=-Math.PI/2+i*Math.PI/3;g+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*R}" y2="${cy+Math.sin(a)*R}" stroke="#333"/><text x="${cx+Math.cos(a)*(R+17)}" y="${cy+Math.sin(a)*(R+17)+4}" text-anchor="middle" fill="#bbb" font-size="12" font-weight="700">${k[1]}</text>`});
+ list.forEach(([s,c])=>g+=`<polygon points="${pts(s).map(p=>p.join(',')).join(' ')}" fill="${c}44" stroke="${c}" stroke-width="2.5"><animate attributeName="opacity" from="0" to="1" dur=".6s"/></polygon>`);
+ return `<svg viewBox="0 0 ${size} ${size}" width="100%" style="max-width:${size+40}px">${g}</svg>`}
+const total=c=>SK.reduce((a,k)=>a+c.stats[k[0]],0);
+const RO={S:0,A:1,B:2,C:3};
+function renderChars(){
+ let list=CH.filter(c=>(cf.u==='all'||c.universe===cf.u)&&(cf.r==='all'||c.role===cf.r)&&(!cf.q||(c.name+c.alias+c.actor).includes(cf.q)));
+ list.sort((a,b)=>cf.s==='rar'?(RO[a.rarity]-RO[b.rarity])||total(b)-total(a):cf.s==='tot'?total(b)-total(a):cf.s==='name'?a.name.localeCompare(b.name,'ko'):b.stats[cf.s]-a.stats[cf.s]);
+ const roles=[...new Set(CH.map(c=>c.role))];
+ $('#t-chars').innerHTML=`<h2 class="sec">캐릭터 스탯 도감</h2><p class="sub">카드를 눌러 상세 정보를, <b>⚔ 비교</b>를 눌러 두 캐릭터를 겨뤄 보세요. (능력치는 재미용 비공식 수치)</p>
+ <div class="row"><button class="pill ${cf.u==='all'?'act':''}" data-u="all" style="--c:#fff">전체 ${CH.length}</button>${Object.keys(UN).filter(k=>k!=='faction').map(k=>`<button class="pill ${cf.u===k?'act':''}" data-u="${k}" style="--c:${UC[k]}">${UN[k]}</button>`).join('')}</div>
+ <div class="row"><select id="cr"><option value="all">모든 성향</option>${roles.map(r=>`<option ${cf.r===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
+ <select id="cs">${[['rar','희귀도순'],['tot','총합 능력치순'],['str','힘순'],['spd','속도순'],['int','지능순'],['dur','내구순'],['cmb','전투순'],['spc','특수능력순'],['name','이름순']].map(s=>`<option value="${s[0]}" ${cf.s===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select>
+ <input id="cq" placeholder="🔍 이름·배우 검색" value="${esc(cf.q)}"></div>
+ <div class="grid g4">${list.map(c=>{const col=UC[c.universe];return `<div class="ccard" style="--c:${col}" data-id="${c.id}"><span class="rar ${c.rarity}">${c.rarity}</span><button class="cmpb ${cmp.includes(c.id)?'on':''}" data-cmp="${c.id}">⚔ 비교</button>
+ <div class="top"><div class="em">${c.emoji}</div><h3>${esc(c.name)}</h3><div class="al">${esc(c.alias)}</div><div style="margin-top:4px"><span class="chip" style="color:${col}">${UN[c.universe]}</span><span class="chip">${esc(c.role)}</span></div></div>
+ <div class="mini">${SK.map(k=>`<div class="mb"><span>${k[1]}</span><i><b style="width:${c.stats[k[0]]*10}%"></b></i>${c.stats[k[0]]}</div>`).join('')}</div></div>`}).join('')||'<p>검색 결과가 없어요.</p>'}</div>
+ <div class="cmpbar ${cmp.length?'on':''}" id="cmpbar"><b>⚔ 비교 대기:</b> ${cmp.map(i=>CH.find(c=>c.id===i).name).join(' vs ')||''} <span style="color:var(--mu);font-size:12px">${cmp.length<2?'한 명 더 골라요':''}</span><button class="btn" id="cmpgo" ${cmp.length<2?'disabled style="opacity:.4"':''}>대결 보기</button><button class="btn alt" id="cmpclr">초기화</button></div>`}
+function openChar(id){const c=CH.find(x=>x.id===id);if(!c)return;const col=UC[c.universe];
+ showModal(col,`<button class="x" onclick="closeModal()">✕</button><div class="mcols"><div style="text-align:center"><div style="font-size:70px;filter:drop-shadow(0 0 16px ${col})">${c.emoji}</div><h2 style="color:${col}">${esc(c.name)}</h2><div style="color:var(--mu)">${esc(c.alias)}</div>
+ <div style="margin:6px 0"><span class="chip" style="color:${col}">${UN[c.universe]}</span><span class="chip">${esc(c.role)}</span><span class="chip">등급 ${c.rarity}</span><span class="chip">배우 ${esc(c.actor)}</span></div>${radar([[c.stats,col]])}<div style="font-size:13px;color:var(--mu)">총합 ${total(c)} / 60</div></div>
+ <div><p style="font-style:italic;color:${col};font-weight:700">“${esc(c.tagline)}”</p><p style="margin:8px 0">${esc(c.intro)}</p><h4>출신·배경</h4><p style="font-size:14px">${sp(c.origin,c.prev)}</p>
+ <h4 style="margin-top:8px">능력</h4><div>${c.powers.map(p=>`<span class="chip" style="color:${col}">${esc(p)}</span>`).join('')}</div>
+ <h4 style="margin-top:8px">이 캐릭터를 알려면</h4><div>${c.mustWatch.map(p=>`<span class="chip">🎬 ${esc(p)}</span>`).join('')}</div>
+ <div class="card" style="margin-top:10px;background:var(--panel2);font-size:14px">💡 ${sp(c.funFact,c.prev)}</div>
+ ${RL.nodes.find(n=>n.id===c.id)?`<button class="btn alt" style="margin-top:10px" onclick="closeModal();focusRel('${c.id}')">🕸️ 관계도에서 보기</button>`:''}</div></div>`)}
+function focusRel(id){go('rel');setTimeout(()=>selNode(id),50)}
+function openCmp(){const [a,b]=cmp.map(i=>CH.find(c=>c.id===i)),ca=UC[a.universe],cb=UC[b.universe];
+ const win=total(a)===total(b)?'무승부!':(total(a)>total(b)?a:b).name+' 승!';
+ showModal('#e62429',`<button class="x" onclick="closeModal()">✕</button><h2 style="text-align:center">⚔ ${a.emoji} ${esc(a.name)} <span style="color:var(--red)">VS</span> ${esc(b.name)} ${b.emoji}</h2><p class="sub" style="text-align:center">능력치 총합 ${total(a)} : ${total(b)} → <b style="color:#fff">${win}</b> (재미용 비교예요)</p>
+ <div class="mcols"><div style="text-align:center">${radar([[a.stats,ca],[b.stats,cb]],280)}<div><span style="color:${ca}">■ ${esc(a.name)}</span> &nbsp; <span style="color:${cb}">■ ${esc(b.name)}</span></div></div>
+ <div>${SK.map(k=>{const x=a.stats[k[0]],y=b.stats[k[0]];return `<div style="margin-bottom:10px"><div style="font-size:12px;display:flex;justify-content:space-between"><span style="color:${ca}">${x}</span><b>${k[1]}</b><span style="color:${cb}">${y}</span></div><div style="display:flex;height:8px;gap:2px"><div style="flex:1;background:#1d1d2c;display:flex;justify-content:flex-end;border-radius:4px 0 0 4px;overflow:hidden"><i style="width:${x*10}%;background:${ca}"></i></div><div style="flex:1;background:#1d1d2c;border-radius:0 4px 4px 0;overflow:hidden"><i style="display:block;height:100%;width:${y*10}%;background:${cb}"></i></div></div></div>`}).join('')}</div></div>`)}
+$('#t-chars').addEventListener('click',e=>{
+ const u=e.target.closest('[data-u]');if(u){cf.u=u.dataset.u;renderChars();return}
+ const cb=e.target.closest('[data-cmp]');if(cb){e.stopPropagation();const i=cb.dataset.cmp;cmp.includes(i)?cmp=cmp.filter(x=>x!==i):(cmp.length>=2?cmp=[cmp[1],i]:cmp.push(i));renderChars();return}
+ if(e.target.id==='cmpgo'&&cmp.length===2){openCmp();return}if(e.target.id==='cmpclr'){cmp=[];renderChars();return}
+ const c=e.target.closest('.ccard');if(c)openChar(c.dataset.id)});
+$('#t-chars').addEventListener('change',e=>{if(e.target.id==='cr'){cf.r=e.target.value;renderChars()}if(e.target.id==='cs'){cf.s=e.target.value;renderChars()}});
+$('#t-chars').addEventListener('input',e=>{if(e.target.id==='cq'){cf.q=e.target.value.trim();const p=e.target.selectionStart;renderChars();const i=$('#cq');i.focus();i.setSelectionRange(p,p)}});
+function showModal(col,html){const m=$('#mbox');m.style.setProperty('--c',col);m.innerHTML=html;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ---------- CHECKLIST ---------- */
+let done=store.get('dd-done',{}),pdone=store.get('dd-prep',{});
+const allIds=()=>[...CK.items.map(i=>i.id),...CK.prep.map(p=>p.id)];
+function pct(){const n=allIds().length,d=CK.items.filter(i=>done[i.id]).length+CK.prep.filter(p=>pdone[p.id]).length;return Math.round(d/n*100)}
+function confetti(){const em=['💚','⭐','🛡️','⚡','🔮','✨'];for(let i=0;i<36;i++){const d=document.createElement('div');d.className='conf';d.textContent=em[i%em.length];d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}}
+function renderCheck(){const p=pct();
+ $('#t-check').innerHTML=`<h2 class="sec">관람 전 체크리스트</h2><p class="sub">예습 작품과 준비물을 체크해 보세요. 체크 상태는 이 브라우저에 저장돼요. (전부 볼 필요 없어요 — '요약'만 읽어도 OK!)</p>
+ <div class="card" style="margin-bottom:20px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>관람 준비도</b><b id="pv">${p}%</b></div><div class="prog"><i id="pb" style="width:${p}%"></i></div><div id="pmsg" style="margin-top:8px;font-size:14px;color:var(--mu)">${msg(p)}</div></div>
+ ${CK.levels.map(l=>`<div class="lvl"><h3>${l.emoji} ${esc(l.label)} <small style="color:var(--mu);font-weight:400">${esc(l.desc)}</small></h3>
+ ${CK.items.filter(i=>i.level===l.id).map(i=>`<div class="ci ${done[i.id]?'done':''}" data-i="${i.id}"><div class="cb">${done[i.id]?'✓':''}</div><div><div class="tt"><b>${esc(i.title)}</b> <span class="chip">${i.type==='series'?'📺 시리즈':'🎬 영화'} · ${esc(i.year)}</span>${(i.tags||[]).map(t=>`<span class="chip" style="color:${UC[t]||'#fff'}">${UN[t]||t}</span>`).join('')}</div>
+ <div style="font-size:14px;margin-top:3px">${sp(i.why,i.prev)}</div><div style="font-size:13px;color:var(--e828);margin-top:3px">⏩ 시간 없다면: ${sp(i.quick,i.prev)}</div></div></div>`).join('')}</div>`).join('')}
+ <div class="lvl"><h3>🎒 관람 준비물</h3>${CK.prep.map(x=>`<div class="ci ${pdone[x.id]?'done':''}" data-p="${x.id}"><div class="cb">${pdone[x.id]?'✓':''}</div><div class="tt">${esc(x.text)}</div></div>`).join('')}</div>
+ <button class="btn alt" id="reset">체크 초기화</button>`}
+function msg(p){return p===0?'아직 출발 전! 필수 시청부터 시작해 볼까요?':p<40?'좋은 시작이에요 🔥':p<80?'절반 넘게 왔어요! 거의 다 왔어요 ⭐':p<100?'마지막 스퍼트! 🛡️':'🎉 관람 준비 완료! 이제 극장으로 출동!'}
+$('#t-check').addEventListener('click',e=>{
+ if(e.target.closest('.sp'))return;
+ if(e.target.id==='reset'){done={};pdone={};store.set('dd-done',done);store.set('dd-prep',pdone);renderCheck();return}
+ const c=e.target.closest('.ci');if(!c)return;const before=pct();
+ if(c.dataset.i)done[c.dataset.i]=!done[c.dataset.i];else pdone[c.dataset.p]=!pdone[c.dataset.p];
+ store.set('dd-done',done);store.set('dd-prep',pdone);const y=scrollY;renderCheck();scrollTo(0,y);if(pct()===100&&before<100)confetti()});
+
+/* ---------- QUIZ + GLOSSARY ---------- */
+let gq='',gc='all',Q=null;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function newQuiz(){Q={list:shuffle(CK.quiz).slice(0,10),i:0,s:0,ans:null}}
+function renderQuiz(){
+ const cats=[...new Set(CK.glossary.map(g=>g.cat))];
+ $('#t-quiz').innerHTML=`<h2 class="sec">마블 퀴즈 챌린지</h2><p class="sub">본편 내용은 하나도 없는, 사전 지식 퀴즈예요. 몇 점이나 받을까요?</p><div class="card" id="qbox" style="margin-bottom:30px"></div>
+ <h2 class="sec">용어 사전</h2><p class="sub">헷갈리는 말만 모았어요.</p>
+ <div class="row"><button class="pill ${gc==='all'?'act':''}" data-c="all" style="--c:#fff">전체</button>${cats.map(c=>`<button class="pill ${gc===c?'act':''}" data-c="${esc(c)}" style="--c:var(--doom)">${esc(c)}</button>`).join('')}<input id="gqi" placeholder="🔍 용어 검색" value="${esc(gq)}"></div>
+ <div class="grid g3" id="glist"></div>`;drawGl();drawQ()}
+function drawGl(){const l=CK.glossary.filter(g=>(gc==='all'||g.cat===gc)&&(!gq||(g.term+g.easy).includes(gq)));
+ $('#glist').innerHTML=l.map(g=>`<div class="gl"><b>${esc(g.term)}</b> <span class="chip">${esc(g.cat)}</span><div style="font-size:14px;margin-top:3px">${esc(g.easy)}</div></div>`).join('')||'<p>결과가 없어요.</p>'}
+function drawQ(){if(!Q)newQuiz();const b=$('#qbox');
+ if(Q.i>=Q.list.length){const r=[...CK.ranks].sort((a,b)=>b.min-a.min).find(r=>Q.s>=r.min)||CK.ranks[0];
+  b.innerHTML=`<div style="text-align:center"><div style="font-size:54px">🏆</div><h2>${Q.s} / ${Q.list.length}점</h2><h3 style="color:var(--e828);margin:6px 0">${esc(r.title)}</h3><p>${esc(r.msg)}</p><button class="btn" id="qre" style="margin-top:14px">다시 도전</button></div>`;if(Q.s>=Q.list.length*.8)confetti();return}
+ const q=Q.list[Q.i];b.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mu)"><span>문제 ${Q.i+1} / ${Q.list.length}</span><span>점수 ${Q.s}</span></div><div class="prog" style="height:6px;margin:6px 0 14px"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
+ <h3>${esc(q.q)}</h3>${q.options.map((o,i)=>`<button class="opt ${Q.ans!==null?(i===q.answer?'ok':i===Q.ans?'no':''):''}" data-o="${i}" ${Q.ans!==null?'disabled':''}>${'ABCD'[i]}. ${esc(o)}</button>`).join('')}
+ ${Q.ans!==null?`<div class="card" style="margin-top:12px;background:var(--panel2)">${Q.ans===q.answer?'✅ 정답!':'❌ 아쉬워요!'} ${esc(q.explain)}</div><button class="btn" id="qn" style="margin-top:12px">${Q.i+1>=Q.list.length?'결과 보기':'다음 문제 ▶'}</button>`:''}`}
+$('#t-quiz').addEventListener('click',e=>{
+ const o=e.target.closest('[data-o]');if(o&&Q.ans===null){Q.ans=+o.dataset.o;if(Q.ans===Q.list[Q.i].answer)Q.s++;drawQ();return}
+ if(e.target.id==='qn'){Q.i++;Q.ans=null;drawQ();return}if(e.target.id==='qre'){newQuiz();drawQ();return}
+ const c=e.target.closest('[data-c]');if(c){gc=c.dataset.c;renderQuiz()}});
+$('#t-quiz').addEventListener('input',e=>{if(e.target.id==='gqi'){gq=e.target.value.trim();drawGl()}});
+
+/* ---------- init ---------- */
+renderHome();renderWorld();renderRel();renderChars();renderCheck();renderQuiz();
+const upd=()=>{const h=$('#hp');if(h)h.textContent=pct()+'%'};upd();$('#t-check').addEventListener('click',()=>setTimeout(upd,0));
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1)||'home');
+</script>
+</body>
+</html>
